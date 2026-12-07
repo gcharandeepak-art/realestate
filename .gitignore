@@ -1,0 +1,15 @@
+# dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# secrets and local data (never upload these)
+.env
+.env.*
+.data/
+*.log
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
