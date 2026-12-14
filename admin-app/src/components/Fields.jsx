@@ -38,7 +38,6 @@ export function errorMessage(err) {
     case 'BAD_ID':           return 'Enter a valid email or a 10-digit phone number.';
     case 'NO_NAME':          return 'Please enter your name.';
     case 'ID_EXISTS':        return 'This email / phone number is already registered. Please login.';
-    case 'WRONG_ACCESS_CODE': return 'Wrong admin access code. Ask the owner for it.';
     default:                 return 'Something went wrong. Please try again.';
   }
 }

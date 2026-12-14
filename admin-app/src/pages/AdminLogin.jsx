@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Loader, LogIn, Lock, User, KeyRound, ArrowLeft, UserPlus, Mail } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { adminLogin, createAdminPassword, registerAdmin, hasCustomPassword, hasAnyAdmin, needsAccessCode } from '../utils/admin';
+import { adminLogin, createAdminPassword, registerAdmin, hasCustomPassword, hasAnyAdmin } from '../utils/admin';
 import { unlockAudio } from '../utils/alert';
 import { Field, errorMessage } from '../components/Fields';
 
@@ -23,7 +23,6 @@ export default function AdminLogin({ onDone }) {
   const [newPw, setNewPw]       = useState('');
   const [confirm, setConfirm]   = useState('');
   const [regName, setRegName]   = useState('');
-  const [accessCode, setAccessCode] = useState('');
 
   async function login(e) {
     e.preventDefault();
@@ -54,9 +53,9 @@ export default function AdminLogin({ onDone }) {
     if (newPw !== confirm) { toast.error('Password and confirm password do not match'); return; }
     setBusy(true);
     try {
-      await registerAdmin({ name: regName, id: adminId, password: newPw, accessCode });
+      await registerAdmin({ name: regName, id: adminId, password: newPw });
       toast.success('Registered ✅ Please login with your new account.');
-      setPassword(''); setNewPw(''); setConfirm(''); setAccessCode(''); setRegName('');
+      setPassword(''); setNewPw(''); setConfirm(''); setRegName('');
       setMode('login');
     } catch (err) { toast.error(errorMessage(err)); }
     finally { setBusy(false); }
@@ -106,9 +105,6 @@ export default function AdminLogin({ onDone }) {
               <Field icon={<Mail size={16} />} label="Email or phone number" value={adminId} onChange={setAdminId} placeholder="admin@gmail.com or 9876543210" autoComplete="username" hint="You will login with this." />
               <Field icon={<Lock size={16} />} label="Password" type="password" value={newPw} onChange={setNewPw} placeholder="At least 8 characters, letters and numbers" autoComplete="new-password" />
               <Field icon={<Lock size={16} />} label="Confirm password" type="password" value={confirm} onChange={setConfirm} placeholder="Type the password again" autoComplete="new-password" />
-              {needsAccessCode() && (
-                <Field icon={<KeyRound size={16} />} label="Admin access code" type="password" value={accessCode} onChange={setAccessCode} placeholder="Code given by the owner" autoComplete="off" hint="Only people who know this code can become admin." />
-              )}
               <button type="submit" disabled={busy} style={primaryBtn(busy)}>
                 {busy ? <><Loader size={18} style={{ animation: 'adminSpin 1s linear infinite' }} /> Registering...</> : <><UserPlus size={18} /> Register as Admin</>}
               </button>

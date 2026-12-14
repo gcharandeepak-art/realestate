@@ -4,17 +4,15 @@
 //
 // Who can log in
 //  1. Admins who REGISTERED on the first screen (shown when nobody is registered yet) or via
-//     "New admin? Register". Accounts are saved in THIS browser. On the owner's computer
-//     (localhost) no code is needed; on a real website address the admin access code below is
-//     required, so strangers cannot make themselves admin.
+//     "New admin? Register". Accounts are saved in THIS browser. Anyone who can open this page
+//     can register as an admin (there is no access code).
 //  2. The starter admin (phone number + starter password below) until they create their own
 //     password with "Change my password".
 //
-// To change the starter password or the access code: put the SHA-256 hex of  "dlp-admin:<text>"  below.
+// To change the starter password: put the SHA-256 hex of  "dlp-admin:<text>"  below.
 //   node -e "console.log(require('crypto').createHash('sha256').update('dlp-admin:YOUR_TEXT').digest('hex'))"
 const STARTER_HASH = 'ae6f8e71e5efa79f1247028645987b17107b3897f6ff09fa809e3ad74ad56d13';
 const STARTER_IDS  = ['9502762644'];
-const ACCESS_CODE_HASH = 'ae6f8e71e5efa79f1247028645987b17107b3897f6ff09fa809e3ad74ad56d13';
 
 const SESSION_KEY  = 'dl_admin';
 const ID_KEY       = 'dl_admin_id';
@@ -31,7 +29,7 @@ function ensureSecureContext() {
   if (!globalThis.crypto?.subtle) throw new Error('INSECURE_CONTEXT'); // needs https or localhost
 }
 
-const hashLegacy  = pw => sha256Hex(`dlp-admin:${pw}`);               // starter admin / access code
+const hashLegacy  = pw => sha256Hex(`dlp-admin:${pw}`);               // starter admin
 const hashAccount = (id, pw) => sha256Hex(`dlp-admin-account:${id}:${pw}`);
 
 // Email -> lower case. Phone -> last 10 digits.
@@ -90,23 +88,15 @@ function checkNewPassword(newPassword) {
   if (!/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) throw new Error('WEAK_PASSWORD');
 }
 
-// The access code is asked only when this page is NOT opened on the owner's own computer
-// (localhost). That way, once the admin app is put on the internet, strangers cannot register.
-export function needsAccessCode() {
-  if (typeof window === 'undefined') return false;
-  return !['localhost', '127.0.0.1', '[::1]', '::1'].includes(window.location.hostname);
-}
-
 // Has anybody registered (or set their own password) in this browser yet?
 export const hasAnyAdmin = () => readAccounts().length > 0 || hasCustomPassword();
 
 // Register a new admin.
-export async function registerAdmin({ name, id, password, accessCode }) {
+export async function registerAdmin({ name, id, password }) {
   ensureSecureContext();
   if (!String(name || '').trim()) throw new Error('NO_NAME');
   if (!isValidId(id)) throw new Error('BAD_ID');
   checkNewPassword(password);
-  if (needsAccessCode() && (await hashLegacy(accessCode || '')) !== ACCESS_CODE_HASH) throw new Error('WRONG_ACCESS_CODE');
 
   const nid = normalizeId(id);
   if (findAccount(nid)) throw new Error('ID_EXISTS');
