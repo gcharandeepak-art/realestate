@@ -33,7 +33,7 @@ export default function LandsForSale({ limit = Infinity }) {
   const shown = lands.slice(0, limit);
 
   return (
-    <section id="lands-for-sale" style={{ padding: '80px 40px 40px', background: '#0a0a0a' }}>
+    <section id="lands-for-sale" style={{ padding: 'clamp(44px,8vw,80px) var(--pad-x) 40px', background: '#0a0a0a' }}>
       <div style={{ maxWidth: 1300, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 32 }}>
           <div>
@@ -55,7 +55,7 @@ export default function LandsForSale({ limit = Infinity }) {
         ) : shown.length === 0 ? (
           <p style={{ color: '#9ca3af', textAlign: 'center', padding: '40px 0' }}>No properties listed yet.</p>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(340px,1fr))', gap: 28 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(340px,100%),1fr))', gap: 28 }}>
             {shown.map(p => (
               <PropertyCard key={p.id} property={p} onViewDetails={setSelected} saved={isSaved(p.id)} onToggleSave={handleToggleSave} />
             ))}

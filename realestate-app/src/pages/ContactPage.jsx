@@ -129,18 +129,18 @@ export default function ContactPage() {
 
         {/* Direct contact */}
         <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 40 }}>
-          <a href={telLink()} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '14px 28px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#f59e0b,#ef4444)', boxShadow: '0 10px 28px rgba(245,158,11,0.35)' }}>
+          <a href={telLink()} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '13px 22px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#f59e0b,#ef4444)', boxShadow: '0 10px 28px rgba(245,158,11,0.35)' }}>
             <Phone size={18} /> Call {CONTACT_PHONE}
           </a>
-          <a href={whatsappChat(`Hello ${COMPANY_NAME}! I want to enquire about a property.`)} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '14px 28px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#25d366,#128c7e)', boxShadow: '0 10px 28px rgba(37,211,102,0.3)' }}>
+          <a href={whatsappChat(`Hello ${COMPANY_NAME}! I want to enquire about a property.`)} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '13px 22px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#25d366,#128c7e)', boxShadow: '0 10px 28px rgba(37,211,102,0.3)' }}>
             <MessageCircle size={18} /> WhatsApp {WHATSAPP_PHONE}
           </a>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', gap: 28, alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(320px,100%),1fr))', gap: 28, alignItems: 'start' }}>
 
           {/* Request form */}
-          <Wrapper onSubmit={approved ? undefined : submit} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${cfg.color}55`, borderRadius: 22, padding: 28 }}>
+          <Wrapper onSubmit={approved ? undefined : submit} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${cfg.color}55`, borderRadius: 22, padding: 'clamp(16px,5vw,28px)' }}>
             <div style={{ display: 'flex', background: 'rgba(255,255,255,0.05)', borderRadius: 12, padding: 4, gap: 4, marginBottom: 20 }}>
               {Object.entries(INTENTS).map(([key, v]) => (
                 <button type="button" key={key} onClick={() => { setIntent(key); setSent(null); }}
@@ -186,7 +186,7 @@ export default function ContactPage() {
 
             {!approved && (
             <>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(170px,100%),1fr))', gap: 14, marginBottom: 14 }}>
               <div><label style={lbl}><User size={14} /> Your name *</label><input name="name" value={form.name} onChange={set} placeholder="Full name" style={inp} required /></div>
               <div><label style={lbl}><Phone size={14} /> Phone *</label><input name="phone" value={form.phone} onChange={set} placeholder="10-digit mobile" inputMode="tel" style={inp} required /></div>
             </div>
@@ -198,7 +198,7 @@ export default function ContactPage() {
               </select>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(170px,100%),1fr))', gap: 14, marginBottom: 14 }}>
               <div><label style={lbl}><MapPin size={14} /> {cfg.placeLabel}</label><input name="place" value={form.place} onChange={set} placeholder="Area, city" style={inp} /></div>
               <div><label style={lbl}><IndianRupee size={14} /> {cfg.budgetLabel}</label><input name="budget" value={form.budget} onChange={set} placeholder="e.g. 25 lakhs" style={inp} /></div>
             </div>
@@ -206,7 +206,7 @@ export default function ContactPage() {
             {intent === 'sell' && (
               <div style={{ marginBottom: 14 }}>
                 <label style={lbl}><Upload size={14} /> Property photos <span style={{ color: '#6b7280', fontWeight: 400, fontSize: '0.78rem' }}>({images.length}/{MAX_IMAGES})</span></label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(110px,1fr))', gap: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(110px,100%),1fr))', gap: 10 }}>
                   {images.map((src, i) => (
                     <div key={i} style={{ position: 'relative', height: 84, borderRadius: 10, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.18)' }}>
                       <img src={src} alt={`property ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -251,7 +251,7 @@ export default function ContactPage() {
 
           {/* Right column */}
           <div>
-            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 22, padding: 28, marginBottom: 20 }}>
+            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 22, padding: 'clamp(16px,5vw,28px)', marginBottom: 20 }}>
               <h3 style={{ color: cfg.color, fontWeight: 800, fontSize: '1.15rem', marginBottom: 18, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Handshake size={20} /> {intent === 'sell' ? 'How we sell your property' : 'How we help you buy'}
               </h3>

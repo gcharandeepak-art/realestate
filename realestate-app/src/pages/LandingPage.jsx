@@ -54,11 +54,11 @@ export default function LandingPage() {
             {tl.sub}
           </p>
           <div className="aol" style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/listings" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '16px 36px', borderRadius: 50, fontWeight: 700, fontSize: '1.05rem', boxShadow: '0 10px 30px rgba(245,158,11,0.4)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <Link to="/listings" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '14px clamp(22px,6vw,36px)', borderRadius: 50, fontWeight: 700, fontSize: '1.05rem', boxShadow: '0 10px 30px rgba(245,158,11,0.4)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               {tl.browse}
             </Link>
             {!(approved && userRole !== 'seller') && (
-            <Link to={canSell ? '/add-listing' : '/contact?type=sell'} style={{ background: 'transparent', color: 'white', textDecoration: 'none', padding: '16px 36px', borderRadius: 50, fontWeight: 700, fontSize: '1.05rem', border: '2px solid rgba(255,255,255,0.3)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <Link to={canSell ? '/add-listing' : '/contact?type=sell'} style={{ background: 'transparent', color: 'white', textDecoration: 'none', padding: '14px clamp(22px,6vw,36px)', borderRadius: 50, fontWeight: 700, fontSize: '1.05rem', border: '2px solid rgba(255,255,255,0.3)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               {canSell ? '➕ Add Property' : tl.list}
             </Link>
             )}
@@ -79,9 +79,9 @@ export default function LandingPage() {
       {!approved && <SellBanner tl={tl} userRole={userRole} />}
 
       {/* FEATURES */}
-      <section style={{ padding: '100px 40px' }}>
+      <section style={{ padding: 'clamp(56px,9vw,100px) var(--pad-x)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <h2 style={{ textAlign: 'center', fontSize: '2.5rem', fontWeight: 800, marginBottom: 16, color: 'white' }}>
+          <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.7rem,6.5vw,2.5rem)', fontWeight: 800, marginBottom: 16, color: 'white' }}>
             {tl.whyTitle}{' '}
             <span style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Balaji Properties &amp; Lands?</span>
           </h2>
@@ -97,10 +97,10 @@ export default function LandingPage() {
       {!approved && (
       <>
       {/* CTA */}
-      <section style={{ padding: '80px 40px', textAlign: 'center', background: 'linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1))', borderTop: '1px solid rgba(245,158,11,0.2)' }}>
-        <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: 'white', marginBottom: 16 }}>{tl.ctaTitle}</h2>
+      <section style={{ padding: 'clamp(48px,8vw,80px) var(--pad-x)', textAlign: 'center', background: 'linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1))', borderTop: '1px solid rgba(245,158,11,0.2)' }}>
+        <h2 style={{ fontSize: 'clamp(1.6rem,6vw,2.2rem)', fontWeight: 800, color: 'white', marginBottom: 16 }}>{tl.ctaTitle}</h2>
         <p style={{ color: '#9ca3af', marginBottom: 36, fontSize: '1.1rem' }}>{tl.ctaSub}</p>
-        <Link to="/contact" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '18px 48px', borderRadius: 50, fontWeight: 700, fontSize: '1.1rem', boxShadow: '0 15px 40px rgba(245,158,11,0.4)', display: 'inline-block' }}>
+        <Link to="/contact" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '16px clamp(28px,8vw,48px)', borderRadius: 50, fontWeight: 700, fontSize: '1.1rem', boxShadow: '0 15px 40px rgba(245,158,11,0.4)', display: 'inline-block' }}>
           {tl.ctaBtn}
         </Link>
       </section>

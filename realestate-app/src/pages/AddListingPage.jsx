@@ -171,7 +171,7 @@ export default function AddListingPage() {
     <div style={{ minHeight:'100vh', background:'#0a0a0a', paddingTop:100, paddingBottom:60 }}>
       <div style={{ maxWidth:750, margin:'0 auto', padding:'0 24px' }}>
         <div style={{ marginBottom:36 }}>
-          <h1 style={{ fontSize:'2.2rem', fontWeight:800, color:'white', marginBottom:8 }}>
+          <h1 style={{ fontSize:'clamp(1.6rem,6vw,2.2rem)', fontWeight:800, color:'white', marginBottom:8 }}>
             {isEdit ? 'Edit your' : tl.heading}{' '}
             <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{isEdit ? 'property' : tl.headingHL}</span>
           </h1>
@@ -179,7 +179,7 @@ export default function AddListingPage() {
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div style={{ background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:24, padding:36, display:'flex', flexDirection:'column', gap:24 }}>
+          <div style={{ background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:24, padding:'clamp(16px,5vw,36px)', display:'flex', flexDirection:'column', gap:24 }}>
 
             {/* GPS */}
             <div style={{ background: gpsData ? 'rgba(34,197,94,0.07)' : 'rgba(245,158,11,0.07)', border:`2px solid ${gpsData ? 'rgba(34,197,94,0.4)' : 'rgba(245,158,11,0.3)'}`, borderRadius:18, padding:24 }}>
@@ -198,7 +198,7 @@ export default function AddListingPage() {
               {gpsError && <div style={{ background:'rgba(239,68,68,0.1)', border:'1px solid rgba(239,68,68,0.3)', borderRadius:10, padding:'12px 16px', display:'flex', alignItems:'center', gap:10, marginBottom:14 }}><AlertCircle size={16} color="#ef4444"/><span style={{ color:'#fca5a5', fontSize:'0.88rem' }}>{gpsError}</span></div>}
               {gpsData && (
                 <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
-                  <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10 }}>
+                  <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(100px,100%),1fr))', gap:10 }}>
                     {[{ label:'📍 Latitude', v:gpsData.lat.toFixed(6) }, { label:'📍 Longitude', v:gpsData.lng.toFixed(6) }, { label:'🎯 Accuracy', v:`±${gpsData.accuracy}m` }].map(item => (
                       <div key={item.label} style={{ background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:10, padding:'10px 12px', textAlign:'center' }}>
                         <div style={{ color:'#22c55e', fontWeight:700, fontSize:'0.95rem' }}>{item.v}</div>
@@ -225,7 +225,7 @@ export default function AddListingPage() {
             {/* Photos (up to 4) */}
             <div>
               <label style={lbl}>{tl.photoLabel} <span style={{ color:'#6b7280', fontWeight:400, fontSize:'0.8rem' }}>({images.length}/{MAX_IMAGES}, first photo is the cover)</span></label>
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(130px,1fr))', gap:12 }}>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(130px,100%),1fr))', gap:12 }}>
                 {images.map((src, i) => (
                   <div key={i} style={{ position:'relative', height:100, borderRadius:12, overflow:'hidden', border: i === 0 ? '2px solid #f59e0b' : '1px solid rgba(255,255,255,0.15)' }}>
                     <img src={src} alt={`property ${i + 1}`} style={{ width:'100%', height:'100%', objectFit:'cover' }} />
@@ -257,7 +257,7 @@ export default function AddListingPage() {
             </div>
 
             {/* Price + Area */}
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(180px,100%),1fr))', gap:16 }}>
               <div><label style={lbl}>{tl.price}</label><input name="price" value={form.price} onChange={handleChange} type="number" placeholder={tl.pricePH} style={inp} required onFocus={e => e.target.style.borderColor='#f59e0b'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.1)' }/></div>
               <div><label style={lbl}>{tl.area}</label><div style={{ display:'flex', gap:8 }}><input name="area" value={form.area} onChange={handleChange} type="number" min="0" placeholder={tl.areaPH} style={{ ...inp, flex:1, minWidth:0 }} required onFocus={e => e.target.style.borderColor='#f59e0b'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.1)'}/><select name="areaUnit" value={form.areaUnit} onChange={handleChange} style={{ ...inp, width:92, padding:'14px 8px' }}>{AREA_UNITS.map(u => <option key={u} value={u} style={{ background:'#1a1a1a' }}>{u}</option>)}</select></div></div>
             </div>

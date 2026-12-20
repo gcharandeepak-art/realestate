@@ -73,8 +73,8 @@ export default function ListingsPage() {
     <div style={{ minHeight:'100vh', background:'#0a0a0a', paddingTop:90, paddingBottom:60 }}>
 
       {/* Header */}
-      <div style={{ padding:'0 40px', marginBottom:40 }}>
-        <h1 style={{ fontSize:'2.5rem', fontWeight:800, color:'white', marginBottom:8 }}>
+      <div style={{ padding:'0 var(--pad-x)', marginBottom:40 }}>
+        <h1 style={{ fontSize:'clamp(1.8rem,7vw,2.5rem)', fontWeight:800, color:'white', marginBottom:8 }}>
           {tl.heading}{' '}
           <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{tl.headingHL}</span>
         </h1>
@@ -82,9 +82,9 @@ export default function ListingsPage() {
       </div>
 
       {/* Filters */}
-      <div style={{ padding:'20px 40px', marginBottom:40, background:'rgba(255,255,255,0.03)', borderTop:'1px solid rgba(255,255,255,0.08)', borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
+      <div style={{ padding:'20px var(--pad-x)', marginBottom:40, background:'rgba(255,255,255,0.03)', borderTop:'1px solid rgba(255,255,255,0.08)', borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
         <div style={{ maxWidth:1200, margin:'0 auto', display:'flex', gap:16, flexWrap:'wrap', alignItems:'center' }}>
-          <div style={{ flex:1, minWidth:250, position:'relative' }}>
+          <div style={{ flex:1, minWidth:'min(250px,100%)', position:'relative' }}>
             <Search size={18} style={{ position:'absolute', left:14, top:'50%', transform:'translateY(-50%)', color:'#9ca3af' }} />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder={tl.searchPH}
               style={{ ...inp, width:'100%', padding:'12px 12px 12px 44px', boxSizing:'border-box' }} />
@@ -121,7 +121,7 @@ export default function ListingsPage() {
       </div>
 
       {/* Grid */}
-      <div style={{ padding:'0 40px', maxWidth:1300, margin:'0 auto' }}>
+      <div style={{ padding:'0 var(--pad-x)', maxWidth:1300, margin:'0 auto' }}>
         {loading ? (
           <div style={{ textAlign:'center', padding:'80px 0' }}>
             <div style={{ width:60, height:60, border:'4px solid rgba(245,158,11,0.3)', borderTopColor:'#f59e0b', borderRadius:'50%', margin:'0 auto 20px', animation:'spin 1s linear infinite' }} />
@@ -134,7 +134,7 @@ export default function ListingsPage() {
             <p style={{ color:'#9ca3af' }}>{tl.noResultSub}</p>
           </div>
         ) : (
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(340px,1fr))', gap:28 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(340px,100%),1fr))', gap:28 }}>
             {filtered.map(p => <PropertyCard key={p.id} property={p} onViewDetails={setSelectedProperty} saved={isSaved(p.id)} onToggleSave={handleToggleSave} />)}
           </div>
         )}

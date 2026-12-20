@@ -70,7 +70,7 @@ export default function MyListingsPage() {
         {/* Header */}
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:40, flexWrap:'wrap', gap:16 }}>
           <div>
-            <h1 style={{ fontSize:'2.2rem', fontWeight:800, color:'white', marginBottom:6 }}>
+            <h1 style={{ fontSize:'clamp(1.6rem,6vw,2.2rem)', fontWeight:800, color:'white', marginBottom:6 }}>
               {tl.heading}{' '}
               <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{tl.headingHL}</span>
             </h1>
@@ -148,7 +148,7 @@ export default function MyListingsPage() {
             <ApprovalAction type="sell" status={sellStatus} size="lg" addLabel={tl.addFirst} />
           </div>
         ) : (
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(320px,1fr))', gap:24 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(min(320px,100%),1fr))', gap:24 }}>
             {listings.map(listing => (
               <div key={listing.id}
                 style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:20, overflow:'hidden', transition:'all 0.3s ease' }}

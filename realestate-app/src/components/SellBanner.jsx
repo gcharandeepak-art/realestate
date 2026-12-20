@@ -18,7 +18,7 @@ export default function SellBanner({ tl, userRole }) {
   }, []);
 
   return (
-    <section style={{ padding: '70px 40px', borderTop: '1px solid rgba(245,158,11,0.1)' }}>
+    <section style={{ padding: 'clamp(40px,8vw,70px) var(--pad-x)', borderTop: '1px solid rgba(245,158,11,0.1)' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
         <h2 className={`sb-title ${shown ? 'in' : ''}`} style={{ fontSize: '1.8rem', fontWeight: 700, color: 'white', marginBottom: 22 }}>
           {tl.sellTitle}

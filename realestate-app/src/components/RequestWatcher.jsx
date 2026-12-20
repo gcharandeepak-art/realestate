@@ -37,7 +37,7 @@ export default function RequestWatcher() {
       if (ok) playApproved(); else playRejected();
       desktopNotify(title, text, onAction);
       toast.custom(t => (
-        <div style={{ maxWidth: 380, background: '#1a1a1a', color: '#fff', border: `1px solid ${ok ? 'rgba(34,197,94,0.6)' : 'rgba(239,68,68,0.5)'}`, borderRadius: 14, padding: '14px 16px', fontFamily: 'Poppins', boxShadow: '0 12px 30px rgba(0,0,0,0.5)', opacity: t.visible ? 1 : 0, transition: 'opacity .3s' }}>
+        <div style={{ width: 'min(380px, calc(100vw - 32px))', background: '#1a1a1a', color: '#fff', border: `1px solid ${ok ? 'rgba(34,197,94,0.6)' : 'rgba(239,68,68,0.5)'}`, borderRadius: 14, padding: '14px 16px', fontFamily: 'Poppins', boxShadow: '0 12px 30px rgba(0,0,0,0.5)', opacity: t.visible ? 1 : 0, transition: 'opacity .3s' }}>
           <div style={{ fontWeight: 800, marginBottom: 4 }}>{title}</div>
           <div style={{ color: '#d1d5db', fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 10 }}>{text}</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

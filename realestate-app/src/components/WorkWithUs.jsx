@@ -30,9 +30,9 @@ export default function WorkWithUs() {
   // Once the admin has approved this user (as seller or as buyer) this section is not needed any more
   if (currentUser && (userRole === 'seller' ? sellStatus : buyStatus) === 'approved') return null;
   return (
-    <section style={{ padding: '70px 40px 20px', background: '#0a0a0a' }}>
+    <section style={{ padding: 'clamp(40px,8vw,70px) var(--pad-x) 20px', background: '#0a0a0a' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <h2 style={{ textAlign: 'center', fontSize: '2.2rem', fontWeight: 800, color: 'white', marginBottom: 10 }}>
+        <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.6rem,6vw,2.2rem)', fontWeight: 800, color: 'white', marginBottom: 10 }}>
           We sell. We buy.{' '}
           <span style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>You just contact us.</span>
         </h2>
@@ -40,7 +40,7 @@ export default function WorkWithUs() {
           No need to search for buyers or sellers yourself. {COMPANY_NAME} takes care of the full deal.
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 24 }}>
           {CARDS.map(c => (
             <div key={c.key} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${c.color}55`, borderRadius: 22, padding: 28 }}>
               <div style={{ width: 54, height: 54, borderRadius: 16, background: c.grad, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>{c.icon}</div>

@@ -64,12 +64,12 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
     : null;
 
   return (
-    <div style={{ position:'fixed', inset:0, zIndex:2000, background:'rgba(0,0,0,0.88)', backdropFilter:'blur(12px)', display:'flex', alignItems:'center', justifyContent:'center', padding:20, overflowY:'auto' }}
+    <div style={{ position:'fixed', inset:0, zIndex:2000, background:'rgba(0,0,0,0.88)', backdropFilter:'blur(12px)', display:'flex', alignItems:'center', justifyContent:'center', padding:'clamp(8px,3vw,20px)', overflowY:'auto' }}
       onClick={e => e.target === e.currentTarget && onClose()}>
       <div style={{ background:'#111', border:'1px solid rgba(245,158,11,0.3)', borderRadius:24, width:'100%', maxWidth:760, overflow:'hidden', maxHeight:'95vh', overflowY:'auto' }}>
 
         {/* Image */}
-        <div style={{ position:'relative', height:280, flexShrink:0 }}>
+        <div style={{ position:'relative', height:'clamp(200px,52vw,280px)', flexShrink:0 }}>
           <img src={gallery[curIdx]} alt={`${property.title} ${curIdx + 1}`}
             style={{ width:'100%', height:'100%', objectFit:'cover' }}
             onError={e => { e.target.src = FALLBACK_IMG; }} />
@@ -95,7 +95,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
         </div>
 
         {gallery.length > 1 && (
-          <div style={{ display:'flex', gap:8, padding:'10px 28px 0', overflowX:'auto' }}>
+          <div style={{ display:'flex', gap:8, padding:'10px var(--modal-pad) 0', overflowX:'auto' }}>
             {gallery.map((src, i) => (
               <img key={i} src={src} alt={`thumb ${i + 1}`} onClick={() => setImgIdx(i)}
                 style={{ width:72, height:54, objectFit:'cover', borderRadius:8, cursor:'pointer', flexShrink:0, border: i === curIdx ? '2px solid #f59e0b' : '2px solid transparent', opacity: i === curIdx ? 1 : 0.65 }} />
@@ -103,14 +103,14 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
           </div>
         )}
         {/* Body */}
-        <div style={{ padding:'24px 28px', display:'flex', flexDirection:'column', gap:20 }}>
+        <div style={{ padding:'20px var(--modal-pad)', display:'flex', flexDirection:'column', gap:20 }}>
           <div>
-            <h2 style={{ fontSize:'1.55rem', fontWeight:800, color:'white', marginBottom:8 }}>{property.title}</h2>
+            <h2 style={{ fontSize:'clamp(1.25rem,5vw,1.55rem)', fontWeight:800, color:'white', marginBottom:8 }}>{property.title}</h2>
             <div style={{ display:'flex', alignItems:'center', gap:6, color:'#9ca3af' }}><MapPin size={15} color="#f59e0b"/> {property.location}</div>
           </div>
 
           {/* Stats */}
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(96px,100%),1fr))', gap:12 }}>
             {[
               { label: tp.totalPrice, value: `₹${Number(property.price).toLocaleString('en-IN')}`, color:'#f59e0b' },
               { label: tp.area,       value: areaText(property),                              color:'#22c55e' },
@@ -154,7 +154,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
                   </button>
                 </div>
               </div>
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:8, marginBottom:12 }}>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(96px,100%),1fr))', gap:8, marginBottom:12 }}>
                 {[{ label:tp.lat, v:property.gps.lat.toFixed(6) }, { label:tp.lng, v:property.gps.lng.toFixed(6) }, { label:tp.accuracy, v: property.gps.accuracy ? `±${property.gps.accuracy}m` : 'GPS' }].map(c => (
                   <div key={c.label} style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:8, padding:'8px 10px', textAlign:'center' }}>
                     <div style={{ color:'#22c55e', fontWeight:700, fontSize:'0.88rem' }}>{c.v}</div>
@@ -181,7 +181,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
           {price > 0 && (
             <div style={{ background:'rgba(59,130,246,0.07)', border:'1px solid rgba(59,130,246,0.3)', borderRadius:16, padding:20 }}>
               <h4 style={{ color:'#60a5fa', fontWeight:700, display:'flex', alignItems:'center', gap:7, margin:'0 0 14px' }}><Calculator size={16}/> EMI Calculator</h4>
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, marginBottom:14 }}>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(96px,100%),1fr))', gap:10, marginBottom:14 }}>
                 {[
                   { label:'Down payment (%)', value:downPct, set:setDownPct, min:0,  max:90 },
                   { label:'Interest (% / yr)', value:rate,    set:setRate,    min:0,  max:30 },
@@ -195,7 +195,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
                   </label>
                 ))}
               </div>
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10 }}>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(96px,100%),1fr))', gap:10 }}>
                 {[
                   { label:'Monthly EMI', v:fmt(emi),            c:'#60a5fa' },
                   { label:'Loan amount', v:fmt(loan),           c:'#d1d5db' },
@@ -235,7 +235,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
           </div>
 
           {/* Buttons */}
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(150px,100%),1fr))', gap:12 }}>
             <a href={telLink()} style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', textDecoration:'none', padding:'14px', borderRadius:12, fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>
               <Phone size={17}/> Call {CONTACT_PHONE}
             </a>

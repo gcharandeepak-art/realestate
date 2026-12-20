@@ -128,11 +128,11 @@ export default function LoginPage() {
   }
   // ─────────────────────────────────────────────────────────────────
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, position: 'relative', overflow: 'hidden' }}>
+    <div style={{ minHeight: '100vh', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '76px 14px 24px', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', width: 600, height: 600, background: 'radial-gradient(circle,rgba(245,158,11,0.07) 0%,transparent 70%)', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', pointerEvents: 'none' }} />
 
       <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 500 }}>
-        <div style={{ background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 26, padding: '36px 40px 44px', textAlign: 'center' }}>
+        <div style={{ background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 26, padding: 'clamp(22px,6vw,36px) clamp(16px,6vw,40px) 36px', textAlign: 'center' }}>
 
           {/* ── Back button ── */}
           <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: 24 }}>
@@ -157,7 +157,7 @@ export default function LoginPage() {
               </h1>
               <p style={{ color: '#9ca3af', marginBottom: 36, fontSize: '0.95rem' }}>{tl.subtitle}</p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(140px,100%),1fr))', gap: 16, marginBottom: 10 }}>
                 <div onClick={() => { setStep('seller-form'); setSubStep('register'); }}
                   style={{ background: 'rgba(245,158,11,0.07)', border: '2px solid rgba(245,158,11,0.3)', borderRadius: 20, padding: '28px 16px', cursor: 'pointer', transition: 'all 0.25s ease' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor='#f59e0b'; e.currentTarget.style.transform='translateY(-4px)'; e.currentTarget.style.boxShadow='0 12px 30px rgba(245,158,11,0.2)'; }}
