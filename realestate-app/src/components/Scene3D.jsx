@@ -2,6 +2,7 @@ import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Stars, MeshDistortMaterial, Sphere } from '@react-three/drei';
 import * as THREE from 'three';
+import FpsCap from './FpsCap';
 
 // Animated 3D House
 function House3D({ position, scale = 1 }) {
@@ -134,9 +135,11 @@ export default function Scene3D() {
         camera={{ position: [0, 2, 8], fov: 60 }}
         dpr={isMobile ? 1 : [1, 1.5]}
         gl={{ antialias: !isMobile, powerPreference: 'high-performance' }}
-        frameloop={visible ? 'always' : 'never'}
+        frameloop={!visible ? 'never' : isMobile ? 'demand' : 'always'}
         style={{ background: 'transparent', pointerEvents: 'none', touchAction: 'pan-y' }}
       >
+        {/* phones: draw at 30 fps so scrolling stays smooth */}
+        <FpsCap fps={30} active={visible && isMobile} />
         {/* Lighting */}
         <ambientLight intensity={0.4} />
         <pointLight position={[5, 5, 5]} intensity={1.5} color="#f59e0b" />

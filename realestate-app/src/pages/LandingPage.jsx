@@ -1,13 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
-import Scene3D from '../components/Scene3D';
+// The 3D parts (three.js, ~1 MB) load separately, so the page itself opens fast on phones.
+const Scene3D = lazy(() => import('../components/Scene3D'));
+const GoldLogo3D = lazy(() => import('../components/GoldLogo3D'));
 import SellBanner from '../components/SellBanner';
 import FeatureCard from '../components/FeatureCard';
 import LandsForSale from '../components/LandsForSale';
 import WorkWithUs from '../components/WorkWithUs';
-import GoldLogo3D from '../components/GoldLogo3D';
 import { useMyRequests } from '../utils/useRequests';
 import { ChevronDown, Shield, MapPin, TrendingUp, Users } from 'lucide-react';
 
@@ -40,7 +41,7 @@ export default function LandingPage() {
 
       {/* HERO */}
       <section style={{ position: 'relative', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-        <Scene3D />
+        <Suspense fallback={null}><Scene3D /></Suspense>
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'radial-gradient(ellipse at center,rgba(10,10,10,0.3) 0%,rgba(10,10,10,0.7) 100%)' }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '30%', zIndex: 1, background: 'linear-gradient(to top,#0a0a0a,transparent)' }} />
 
@@ -72,7 +73,8 @@ export default function LandingPage() {
       </section>
 
       {/* GOLD 3D LOGO (trial; remove this line to take it out) */}
-      <GoldLogo3D />
+      {/* placeholder keeps the same height while the 3D code downloads, so the page does not jump */}
+      <Suspense fallback={<div style={{ height: window.innerWidth <= 768 ? 'clamp(400px, 64vh, 540px)' : '100vh', minHeight: window.innerWidth <= 768 ? 0 : 560, background: '#0a0a0a' }} />}><GoldLogo3D /></Suspense>
 
       {/* ALL PROPERTIES FOR SALE (visible to everyone) */}
       <LandsForSale />

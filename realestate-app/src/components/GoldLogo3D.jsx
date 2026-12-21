@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
+import FpsCap from './FpsCap';
 
 // Trial: the Balaji logo as a solid gold 3D emblem, revealed with a turn and a sweeping light,
 // surrounded by floating gold dust. Remove the <GoldLogo3D /> line in LandingPage.jsx to take it out.
@@ -11,14 +12,14 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 const LOGO_W = 4.2, LOGO_H = 4.2 * 620 / 800;   // logo.svg is 800 x 620
 
 // logo.svg drawn into a sharp canvas texture (SVG straight into WebGL can come out blurry)
-function useLogoTexture() {
+function useLogoTexture(scale = 2) {
   const [tex, setTex] = useState(null);
   useEffect(() => {
     let alive = true;
     const img = new Image();
     img.onload = () => {
       if (!alive) return;
-      const W = 1600, Hh = 1240;
+      const W = 800 * scale, Hh = 620 * scale;   // phones: 1x (still sharp at phone size), desktop: 2x
       const c = document.createElement('canvas');
       c.width = W; c.height = Hh;
       c.getContext('2d').drawImage(img, 0, 0, W, Hh);
@@ -58,8 +59,8 @@ function useDotTexture() {
   }, []);
 }
 
-function Emblem({ mouse, layers }) {
-  const tex = useLogoTexture();
+function Emblem({ mouse, layers, cheapEdges = false, started = true }) {
+  const tex = useLogoTexture(cheapEdges ? 1 : 2);
   const group = useRef(), sweep = useRef(), dust = useRef();
   const start = useRef(null);
   const dot = useDotTexture();
@@ -70,9 +71,11 @@ function Emblem({ mouse, layers }) {
     // a soft inner glow from the logo's own colours, so the gold never looks dull bronze
     emissiveMap: tex.color, emissive: '#ffb347', emissiveIntensity: 0.32,
   }), [tex]);
-  const edge = useMemo(() => tex && new THREE.MeshStandardMaterial({
-    alphaMap: tex.mask, alphaTest: 0.5, color: '#a8651c', metalness: 1, roughness: 0.38, envMapIntensity: 1.8, side: THREE.DoubleSide,
-  }), [tex]);
+  // the layers behind the face only show as a thin rim; on phones a flat colour is plenty there
+  const edge = useMemo(() => tex && (cheapEdges
+    ? new THREE.MeshBasicMaterial({ alphaMap: tex.mask, alphaTest: 0.5, color: '#9a5c18', side: THREE.DoubleSide })
+    : new THREE.MeshStandardMaterial({ alphaMap: tex.mask, alphaTest: 0.5, color: '#a8651c', metalness: 1, roughness: 0.38, envMapIntensity: 1.8, side: THREE.DoubleSide })
+  ), [tex, cheapEdges]);
 
   const dustGeo = useMemo(() => {
     const n = layers > 8 ? 650 : 320, pos = new Float32Array(n * 3);
@@ -93,7 +96,7 @@ function Emblem({ mouse, layers }) {
     const zW = (LOGO_W * 0.92) / (0.9 * tan2 * aspect);
     cam.position.z = Math.max(zH, zW);
     const halfH = cam.position.z * tan2 / 2;      // half the visible height, used to keep the emblem above the name
-    if (start.current === null && tex) start.current = t;
+    if (start.current === null && tex && started) start.current = t;   // reveal starts when it first comes on screen
     const rev = start.current === null ? 0 : ease(clamp01((t - start.current) / 2.4));
 
     if (group.current) {
@@ -122,7 +125,7 @@ function Emblem({ mouse, layers }) {
   return (
     <>
       {/* reflections for the gold: warm studio light panels, made locally (no download) */}
-      <Environment resolution={128}>
+      <Environment resolution={cheapEdges ? 64 : 128}>
         <Lightformer form="rect" intensity={2.2} color="#ffe2a8" position={[0, 4, 3]} scale={[8, 2, 1]} />
         <Lightformer form="rect" intensity={1.6} color="#ffd38a" position={[0, 0, 6]} scale={[10, 6, 1]} />
         <Lightformer form="rect" intensity={1.4} color="#ff9e4a" position={[-5, 0, 2]} rotation={[0, Math.PI / 2, 0]} scale={[6, 3, 1]} />
@@ -152,14 +155,24 @@ function Emblem({ mouse, layers }) {
 export default function GoldLogo3D() {
   const secRef = useRef(null);
   const mouse = useRef({ x: 0, y: 0, active: false });
-  const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);   // the 3D canvas is created only when the section gets near
+  const [visible, setVisible] = useState(false);   // on screen right now: animate
+  const [seen, setSeen]       = useState(false);   // has been on screen once: start the reveal
+  const [mounted, setMounted] = useState(false);   // close to the screen: create the 3D early, so its setup
+                                                   // (textures, shaders) is done before it scrolls into view
   const isMobile = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches, []);
 
   useEffect(() => {
     const el = secRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); if (e.isIntersecting) setMounted(true); }, { rootMargin: '150px 0px' });
+    // Set the 3D up while the phone is idle right after the page opens (visitors look at the hero first),
+    // instead of in the middle of a scroll where the setup would show up as a jerk.
+    // If someone scrolls down very fast, the "near" observer starts it anyway.
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setMounted(true); near.disconnect(); } }, { rootMargin: '300px 0px' });
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(() => setMounted(true), { timeout: 2500 })
+      : window.setTimeout(() => setMounted(true), 1200);
+    const io = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); if (e.isIntersecting) setSeen(true); }, { threshold: 0 });
+    near.observe(el);
     io.observe(el);
     // desktop: the emblem follows the mouse a little
     const onMove = e => {
@@ -168,21 +181,26 @@ export default function GoldLogo3D() {
     };
     const onLeave = () => { mouse.current.active = false; };
     if (!isMobile) { el.addEventListener('mousemove', onMove); el.addEventListener('mouseleave', onLeave); }
-    return () => { io.disconnect(); el.removeEventListener('mousemove', onMove); el.removeEventListener('mouseleave', onLeave); };
+    return () => {
+      if (window.cancelIdleCallback && window.requestIdleCallback) window.cancelIdleCallback(idle); else window.clearTimeout(idle);
+      near.disconnect(); io.disconnect(); el.removeEventListener('mousemove', onMove); el.removeEventListener('mouseleave', onLeave); };
   }, [isMobile]);
 
   return (
-    <section ref={secRef} className={`gl-sec ${mounted ? 'in' : ''}`}>
+    <section ref={secRef} className={`gl-sec ${seen ? 'in' : ''}`}>
       <div className="gl-halo" />
       {mounted && (
         <Canvas
           camera={{ position: [0, 0, isMobile ? 7.4 : 6.2], fov: 40 }}
           dpr={isMobile ? 1 : [1, 1.6]}
           gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.1 }}
-          frameloop={visible ? 'always' : 'never'}
+          // 'demand' = draws only when asked: once while set up off-screen, then by FpsCap / every frame
+          frameloop={visible && !isMobile ? 'always' : 'demand'}
           style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
         >
-          <Emblem mouse={mouse} layers={isMobile ? 8 : 14} />
+          {/* phones: 30 fps while on screen, nothing at all while off-screen */}
+          <FpsCap fps={30} active={visible && isMobile} />
+          <Emblem mouse={mouse} layers={isMobile ? 5 : 14} cheapEdges={isMobile} started={seen} />
         </Canvas>
       )}
 
