@@ -38,3 +38,29 @@ export async function promptInstall() {
   emit();
   return outcome;
 }
+
+// ---- devices where the browser never offers its own install button ------------------------
+const ua = () => (typeof navigator === 'undefined' ? '' : navigator.userAgent || '');
+
+/** Already opened as the installed app (from the home screen icon)? */
+export const isStandalone = () =>
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true);
+
+/** iPhone / iPad. iPads on iPadOS 13+ say "Macintosh" but have a touch screen. */
+export const isIOS = () =>
+  /iphone|ipad|ipod/i.test(ua()) || (/macintosh/i.test(ua()) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
+
+export const isAndroid = () => /android/i.test(ua());
+
+/** Browser built into WhatsApp / Instagram / Facebook / etc. These cannot install apps. */
+export const isInAppBrowser = () => /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|Twitter|LinkedInApp|; wv\)/i.test(ua());
+
+/** Safari on iPhone can "Add to Home Screen" (other iPhone browsers like Chrome also can on iOS 16.4+). */
+export const canAddToHomeScreenIOS = () => isIOS() && !isInAppBrowser() && !isStandalone();
+
+/** Android: link that opens this same page in Chrome (works from most in-app browsers). */
+export function openInChromeUrl() {
+  const { host, pathname, search, hash } = window.location;
+  return `intent://${host}${pathname}${search}${hash}#Intent;scheme=https;package=com.android.chrome;end`;
+}
