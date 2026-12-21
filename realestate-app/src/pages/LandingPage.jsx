@@ -7,6 +7,7 @@ import SellBanner from '../components/SellBanner';
 import FeatureCard from '../components/FeatureCard';
 import LandsForSale from '../components/LandsForSale';
 import WorkWithUs from '../components/WorkWithUs';
+import GoldLogo3D from '../components/GoldLogo3D';
 import { useMyRequests } from '../utils/useRequests';
 import { ChevronDown, Shield, MapPin, TrendingUp, Users } from 'lucide-react';
 
@@ -69,6 +70,9 @@ export default function LandingPage() {
           <ChevronDown size={32} />
         </div>
       </section>
+
+      {/* GOLD 3D LOGO (trial; remove this line to take it out) */}
+      <GoldLogo3D />
 
       {/* ALL PROPERTIES FOR SALE (visible to everyone) */}
       <LandsForSale />
