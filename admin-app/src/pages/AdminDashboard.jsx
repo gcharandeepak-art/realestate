@@ -20,6 +20,7 @@ const box = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,
 function errorText(err) {
   if (err.message === 'NOT_CONFIGURED') return 'Firebase is not set up yet.';
   if (err.message === 'RELAY_DOWN' || err.message === 'RELAY_ERROR') return 'Cannot reach the local request server. Keep this admin app running with "npm run dev", or add Firebase keys.';
+  if (err.message === 'NO_RELAY_HERE') return 'This admin page is a deployed copy without Firebase, so it cannot receive requests. Open http://localhost:5174 on this computer (with "npm run dev" running), or add Firebase keys.';
   if (err.message === 'FIREBASE_TIMEOUT') return 'Could not reach Firebase. Check your internet and Firebase keys.';
   if (/permission/i.test(err.message || '')) return 'Firebase refused this (permission denied). Check your Firestore rules.';
   return 'Something went wrong. Please try again.';

@@ -26,7 +26,7 @@ async function relayCall(path = '', options = {}, ms = 2500) {
 }
 
 const relaySend = listing =>
-  relayCall('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(listing) }, 6000).catch(() => {});
+  relayCall('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(listing) }, 20000).catch(() => {});
 const relayRemove = id => relayCall(`/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
 
 // ---- helpers ----------------------------------------------------------------------------

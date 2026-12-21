@@ -185,13 +185,16 @@ const ARTS = [ArtVerified, ArtLocation, ArtPrice, ArtContact];
 export default function FeatureCard({ index, title, desc, icon }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') { setShown(true); return; }
+    // keep watching: reveal once, and pause the looping illustration while it is off-screen
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setShown(true); io.disconnect(); }
-    }, { threshold: 0.2 });
+      setOnScreen(e.isIntersecting);
+      if (e.isIntersecting && e.intersectionRatio >= 0.2) setShown(true);
+    }, { threshold: [0, 0.2] });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -199,7 +202,7 @@ export default function FeatureCard({ index, title, desc, icon }) {
   const Art = ARTS[index % ARTS.length];
 
   return (
-    <div ref={ref} className={`feat-card ${shown ? 'in' : ''}`} style={{ '--d': `${index * 0.12}s` }}>
+    <div ref={ref} className={`feat-card ${shown ? 'in' : ''} ${onScreen ? '' : 'off'}`} style={{ '--d': `${index * 0.12}s` }}>
       <div className="feat-art"><Art /></div>
       <div className="feat-body">
         <div className="feat-icon">{icon}</div>
@@ -273,6 +276,8 @@ export default function FeatureCard({ index, title, desc, icon }) {
         @keyframes faFloat  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes faBubble { 0% { opacity: 0; transform: scale(.5); } 10%,82% { opacity: 1; transform: scale(1); } 94%,100% { opacity: 0; transform: scale(.8); } }
         @keyframes faDot    { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+        .feat-card.off .feat-art * { animation-play-state: paused !important; }
 
         @media (prefers-reduced-motion: reduce) {
           .feat-card, .feat-card * { animation: none !important; transition: none !important; }

@@ -24,6 +24,8 @@ async function api(path = '', options = {}) {
   try { res = await fetch(API + path, options); }
   catch { throw new Error('RELAY_DOWN'); }
   if (!res.ok) throw new Error('RELAY_ERROR');
+  // a deployed site (Vercel/Netlify) answers /api/... with index.html: there is no local relay there
+  if (!(res.headers.get('content-type') || '').includes('json')) throw new Error('NO_RELAY_HERE');
   return res.json();
 }
 
@@ -48,7 +50,7 @@ export function subscribeRequests(onItems, onError) {
   };
   poll();
   try {
-    live = new EventSource(`/stream`);
+    live = new EventSource(`${API}/stream`);
     live.onmessage = () => { clearTimeout(timer); poll(); }; // instant, even when this tab is in the background
   } catch { /* polling still works */ }
   return {

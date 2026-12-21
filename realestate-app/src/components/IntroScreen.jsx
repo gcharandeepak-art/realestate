@@ -110,7 +110,6 @@ export default function IntroScreen({ onFinish }) {
             </button>
           ))}
         </div>
-        <button className="in-skip" onClick={() => go('/')}>{tl.introSkip} <ArrowRight size={14} /></button>
       </div>
 
       {/* ─── centre content ─── */}

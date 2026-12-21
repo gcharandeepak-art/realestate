@@ -24,6 +24,7 @@ async function api(path = '', options = {}) {
   try { res = await fetch(API + path, options); }
   catch { throw new Error('RELAY_DOWN'); }
   if (!res.ok) throw new Error('RELAY_ERROR');
+  if (!(res.headers.get('content-type') || '').includes('json')) throw new Error('NO_RELAY_HERE');
   return res.json();
 }
 

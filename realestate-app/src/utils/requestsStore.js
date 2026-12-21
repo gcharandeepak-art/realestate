@@ -22,8 +22,13 @@ async function relayFetch(options, ms = 2500) {
   } finally { clearTimeout(timer); }
 }
 
-const relaySend = req =>
-  relayFetch({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) }).catch(() => {});
+// Requests with photos can be several hundred KB, which takes a while on phone Wi-Fi, so allow 20s.
+// Small bodies use keepalive so the send survives the tab being backgrounded (e.g. WhatsApp opening).
+const relaySend = req => {
+  const body = JSON.stringify(req);
+  return relayFetch({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: body.length < 60000 }, 20000)
+    .catch(() => {});
+};
 
 // ---- helpers ----------------------------------------------------------------------------
 function withTimeout(promise, ms = 2500) {

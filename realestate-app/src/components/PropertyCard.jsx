@@ -13,13 +13,15 @@ export default function PropertyCard({ property, onViewDetails, saved = false, o
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{ background:'rgba(255,255,255,0.05)', backdropFilter:'blur(10px)', border:`1px solid ${hovered ? '#f59e0b' : 'rgba(255,255,255,0.1)'}`, borderRadius:20, overflow:'hidden', transition:'all 0.3s ease', transform: hovered ? 'translateY(-8px)' : 'translateY(0)', boxShadow: hovered ? '0 20px 50px rgba(245,158,11,0.3)' : '0 5px 20px rgba(0,0,0,0.3)', cursor:'pointer' }}
+      style={{ background:'#151515', border:`1px solid ${hovered ? '#f59e0b' : 'rgba(255,255,255,0.1)'}`, borderRadius:20, overflow:'hidden', transition:'all 0.3s ease', transform: hovered ? 'translateY(-8px)' : 'translateY(0)', boxShadow: hovered ? '0 20px 50px rgba(245,158,11,0.3)' : '0 5px 20px rgba(0,0,0,0.3)', cursor:'pointer' }}
     >
       {/* Image */}
       <div style={{ position:'relative', height:220, overflow:'hidden' }}>
         <img
           src={property.imageUrl || 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80'}
           alt={property.title}
+          loading="lazy"
+          decoding="async"
           style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.4s ease', transform: hovered ? 'scale(1.08)' : 'scale(1)' }}
           onError={e => { e.target.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80'; }}
         />

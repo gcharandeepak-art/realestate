@@ -1,4 +1,4 @@
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Stars, MeshDistortMaterial, Sphere } from '@react-three/drei';
 import * as THREE from 'three';
@@ -115,21 +115,36 @@ function Ring({ position }) {
 }
 
 export default function Scene3D() {
+  const wrapRef = useRef();
+  const [visible, setVisible] = useState(true);
+  const isMobile = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches, []);
+
+  // stop rendering frames when the hero is scrolled out of view (saves a lot of work while scrolling)
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}>
+    <div ref={wrapRef} style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
       <Canvas
         camera={{ position: [0, 2, 8], fov: 60 }}
-        shadows
-        style={{ background: 'transparent' }}
+        dpr={isMobile ? 1 : [1, 1.5]}
+        gl={{ antialias: !isMobile, powerPreference: 'high-performance' }}
+        frameloop={visible ? 'always' : 'never'}
+        style={{ background: 'transparent', pointerEvents: 'none', touchAction: 'pan-y' }}
       >
         {/* Lighting */}
         <ambientLight intensity={0.4} />
-        <pointLight position={[5, 5, 5]} intensity={1.5} color="#f59e0b" castShadow />
+        <pointLight position={[5, 5, 5]} intensity={1.5} color="#f59e0b" />
         <pointLight position={[-5, 3, -5]} intensity={1} color="#ef4444" />
         <pointLight position={[0, -3, 0]} intensity={0.5} color="#3b82f6" />
         
         {/* Stars background */}
-        <Stars radius={100} depth={50} count={3000} factor={4} saturation={0} fade speed={1} />
+        <Stars radius={100} depth={50} count={isMobile ? 800 : 3000} factor={4} saturation={0} fade speed={1} />
         
         {/* Main 3D House */}
         <House3D position={[0, 0, 0]} scale={1.2} />

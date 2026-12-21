@@ -43,7 +43,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', fn);
+    window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
@@ -67,9 +67,8 @@ export default function Navbar() {
       padding: isMobile ? '9px 12px' : '13px 36px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       background: scrolled ? 'rgba(10,10,10,0.96)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(245,158,11,0.18)' : 'none',
-      transition: 'all 0.3s ease',
+      borderBottom: scrolled ? '1px solid rgba(245,158,11,0.18)' : '1px solid transparent',
+      transition: 'background-color 0.3s ease, border-color 0.3s ease',
     }}>
 
       {/* Logo */}
