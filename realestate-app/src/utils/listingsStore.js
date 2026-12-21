@@ -39,6 +39,8 @@ function withTimeout(promise, ms = 2500) {
 
 // Visible to buyers?
 export const isLive = l => !l.status || l.status === 'approved';
+// Marked as sold by the admin: still shown, but nobody can enquire about it.
+export const isSold = l => l.status === 'sold';
 
 // Two listings are duplicates when the same seller posted the same land details twice.
 const norm = v => String(v ?? '').trim().toLowerCase();
@@ -158,8 +160,8 @@ export async function fetchAllListings() {
   return { items, cloudOk };
 }
 
-// Listings shown to buyers: approved ones only.
+// Listings shown to buyers: approved ones, plus sold ones (shown with a SOLD tag, as proof of past deals).
 export async function fetchListingsForBrowse() {
   const { items } = await fetchAllListings();
-  return items.filter(isLive);
+  return items.filter(l => isLive(l) || isSold(l));
 }

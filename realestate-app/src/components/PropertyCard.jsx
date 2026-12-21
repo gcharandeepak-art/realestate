@@ -8,6 +8,7 @@ export default function PropertyCard({ property, onViewDetails, saved = false, o
   const { t } = useLang();
   const tp = t.prop;
   const [hovered, setHovered] = useState(false);
+  const sold = property.status === 'sold';
 
   return (
     <div
@@ -22,12 +23,17 @@ export default function PropertyCard({ property, onViewDetails, saved = false, o
           alt={property.title}
           loading="lazy"
           decoding="async"
-          style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.4s ease', transform: hovered ? 'scale(1.08)' : 'scale(1)' }}
+          style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.4s ease', transform: hovered ? 'scale(1.08)' : 'scale(1)', filter: sold ? 'grayscale(0.85) brightness(0.7)' : 'none' }}
           onError={e => { e.target.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80'; }}
         />
         <div style={{ position:'absolute', top:15, left:15, background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'5px 14px', borderRadius:50, fontSize:'0.78rem', fontWeight:700, letterSpacing:1 }}>
           {typeLabel(property.landType).toUpperCase()}
         </div>
+        {sold && (
+          <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%) rotate(-12deg)', border:'3px solid #fff', color:'#fff', background:'rgba(124,58,237,0.85)', padding:'6px 26px', borderRadius:10, fontWeight:900, fontSize:'1.6rem', letterSpacing:4, pointerEvents:'none', zIndex:1, boxShadow:'0 8px 24px rgba(0,0,0,0.5)' }}>
+            SOLD
+          </div>
+        )}
         <div style={{ position:'absolute', inset:0, background: hovered ? 'rgba(0,0,0,0.3)' : 'rgba(0,0,0,0)', transition:'all 0.3s ease', display:'flex', alignItems:'center', justifyContent:'center' }}>
           {hovered && (
             <button onClick={() => onViewDetails && onViewDetails(property)}
@@ -85,7 +91,7 @@ export default function PropertyCard({ property, onViewDetails, saved = false, o
           </div>
           <div style={{ minWidth:0 }}>
             <div style={{ color:'white', fontWeight:600, fontSize:'0.9rem' }}>{COMPANY_NAME}</div>
-            <div style={{ color:'#9ca3af', fontSize:'0.78rem' }}>Call {CONTACT_PHONE} to buy</div>
+            <div style={{ color: sold ? '#a78bfa' : '#9ca3af', fontSize:'0.78rem' }}>{sold ? 'Sold by us 🎉' : `Call ${CONTACT_PHONE} to buy`}</div>
           </div>
         </div>      </div>
     </div>

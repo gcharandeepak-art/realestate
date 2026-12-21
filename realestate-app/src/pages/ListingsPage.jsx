@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchListingsForBrowse } from '../utils/listingsStore';
+import { fetchListingsForBrowse, isSold } from '../utils/listingsStore';
 import { useLang } from '../context/LangContext';
 import PropertyCard from '../components/PropertyCard';
 import PropertyModal from '../components/PropertyModal';
@@ -31,6 +31,7 @@ export default function ListingsPage() {
   const [maxPrice, setMaxPrice]               = useState('');
   const [minArea, setMinArea]                 = useState('');
   const [savedOnly, setSavedOnly]             = useState(false);
+  const [hideSold, setHideSold]               = useState(false);
 
   useEffect(() => { fetchProperties(); }, []);
 
@@ -59,8 +60,11 @@ export default function ListingsPage() {
     if (sortBy === 'price-low')  r.sort((a,b) => Number(a.price) - Number(b.price));
     if (sortBy === 'price-high') r.sort((a,b) => Number(b.price) - Number(a.price));
     if (sortBy === 'newest')     r.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    if (hideSold) r = r.filter(p => !isSold(p));
+    // available properties first, sold ones after them (keeps the chosen order inside each group)
+    r = [...r.filter(p => !isSold(p)), ...r.filter(isSold)];
     setFiltered(r);
-  }, [search, landType, sortBy, properties, minPrice, maxPrice, minArea, savedOnly, savedIds]);
+  }, [search, landType, sortBy, properties, minPrice, maxPrice, minArea, savedOnly, savedIds, hideSold]);
 
   function handleToggleSave(id) {
     if (!currentUser) { toast.error('Please login to save properties'); navigate('/login'); return; }
@@ -111,8 +115,14 @@ export default function ListingsPage() {
             style={{ padding:'9px 18px', borderRadius:50, fontFamily:'Poppins', fontWeight:600, fontSize:'0.85rem', cursor:'pointer', display:'flex', alignItems:'center', gap:6, background: savedOnly ? 'rgba(239,68,68,0.2)' : 'rgba(255,255,255,0.05)', color: savedOnly ? '#ef4444' : '#9ca3af', border: `1px solid ${savedOnly ? 'rgba(239,68,68,0.5)' : 'rgba(255,255,255,0.1)'}` }}>
             <Heart size={15} fill={savedOnly ? '#ef4444' : 'none'} /> Saved ({savedIds.length})
           </button>
-          {(minPrice || maxPrice || minArea || savedOnly) && (
-            <button onClick={() => { setMinPrice(''); setMaxPrice(''); setMinArea(''); setSavedOnly(false); }}
+          {properties.some(isSold) && (
+            <button onClick={() => setHideSold(v => !v)}
+              style={{ padding:'9px 18px', borderRadius:50, fontFamily:'Poppins', fontWeight:600, fontSize:'0.85rem', cursor:'pointer', background: hideSold ? 'rgba(167,139,250,0.2)' : 'rgba(255,255,255,0.05)', color: hideSold ? '#a78bfa' : '#9ca3af', border: `1px solid ${hideSold ? 'rgba(167,139,250,0.5)' : 'rgba(255,255,255,0.1)'}` }}>
+              {hideSold ? 'Show sold' : 'Hide sold'}
+            </button>
+          )}
+          {(minPrice || maxPrice || minArea || savedOnly || hideSold) && (
+            <button onClick={() => { setMinPrice(''); setMaxPrice(''); setMinArea(''); setSavedOnly(false); setHideSold(false); }}
               style={{ background:'none', border:'none', color:'#f59e0b', cursor:'pointer', fontFamily:'Poppins', fontWeight:600, fontSize:'0.85rem' }}>
               Clear filters
             </button>

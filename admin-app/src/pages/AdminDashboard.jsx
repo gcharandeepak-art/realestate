@@ -107,7 +107,9 @@ export default function AdminDashboard({ onLogout }) {
     try {
       await setListingStatus(l.id, status);
       setListings(prev => prev.map(x => (x.id === l.id ? { ...x, status, updatedAt: new Date().toISOString() } : x)));
-      toast.success(status === 'approved' ? `Published: ${l.title} ✅` : status === 'rejected' ? `Rejected: ${l.title}` : `Unpublished: ${l.title}`);
+      toast.success(status === 'sold' ? `Marked as SOLD: ${l.title} 🎉`
+        : status === 'approved' ? (statusOf(l) === 'sold' ? `Available again: ${l.title}` : `Published: ${l.title} ✅`)
+        : status === 'rejected' ? `Rejected: ${l.title}` : `Unpublished: ${l.title}`);
     } catch (err) { toast.error(errorText(err)); }
   }
 

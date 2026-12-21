@@ -67,7 +67,8 @@ export async function removeListing(id) {
   await api(`/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
-// status: 'pending' | 'approved' | 'rejected'. Only approved properties are shown to buyers.
+// status: 'pending' | 'approved' | 'rejected' | 'sold'. Approved properties are shown to buyers;
+// sold ones stay visible with a SOLD tag but cannot be enquired about.
 export async function setListingStatus(id, status) {
   if (BACKEND === 'cloud') {
     await withTimeout(updateDoc(doc(db, 'listings', id), { status, updatedAt: new Date().toISOString() }));

@@ -32,7 +32,10 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
 
   const hasGps = property.gps?.lat && property.gps?.lng;
   // Exact location, map and directions are only for approved buyers (and the owner of the listing)
-  const canSeeLocation = canBuy || (currentUser && property.sellerUid === currentUser.uid);
+  const sold = property.status === 'sold';
+  const isOwner = Boolean(currentUser) && property.sellerUid === currentUser.uid;
+  // a sold property's exact location is no longer shared (only the owner still sees it)
+  const canSeeLocation = isOwner || (canBuy && !sold);
 
   // EMI = P*r*(1+r)^n / ((1+r)^n - 1), r = monthly rate, n = months
   const price    = Number(property.price) || 0;
@@ -91,6 +94,9 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
               <Heart size={19} color={saved ? '#ef4444' : 'white'} fill={saved ? '#ef4444' : 'none'} />
             </button>
           )}
+          {sold && (
+            <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%) rotate(-10deg)', border:'3px solid #fff', color:'#fff', background:'rgba(124,58,237,0.88)', padding:'8px 34px', borderRadius:12, fontWeight:900, fontSize:'2rem', letterSpacing:5, pointerEvents:'none', zIndex:2 }}>SOLD</div>
+          )}
           <div style={{ position:'absolute', bottom:18, left:22, background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'5px 16px', borderRadius:50, fontSize:'0.82rem', fontWeight:700 }}>{typeLabel(property.landType)}</div>
           {hasGps && <div style={{ position:'absolute', bottom:18, right:22, background:'rgba(34,197,94,0.9)', color:'white', padding:'5px 14px', borderRadius:50, fontSize:'0.8rem', fontWeight:700, display:'flex', alignItems:'center', gap:5 }}><Navigation size={12}/> {tp.gpsVerified}</div>}
         </div>
@@ -124,8 +130,21 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
             ))}
           </div>
 
+          {/* Sold: no enquiry, point to the other properties */}
+          {sold && (
+            <div style={{ background:'rgba(124,58,237,0.1)', border:'1px solid rgba(167,139,250,0.45)', borderRadius:16, padding:20, textAlign:'center' }}>
+              <h4 style={{ color:'#a78bfa', fontWeight:800, margin:'0 0 8px', fontSize:'1.1rem' }}>🎉 This property is sold</h4>
+              <p style={{ color:'#9ca3af', fontSize:'0.88rem', lineHeight:1.65, margin:'0 0 14px' }}>
+                {COMPANY_NAME} has closed this deal. Looking for something similar? Check our other properties, or call us and we will find one for you.
+              </p>
+              <button onClick={onClose} style={{ background:'linear-gradient(135deg,#a78bfa,#7c3aed)', color:'white', border:'none', padding:'10px 24px', borderRadius:50, fontWeight:700, fontSize:'0.9rem', cursor:'pointer', fontFamily:'Poppins' }}>
+                See other properties
+              </button>
+            </div>
+          )}
+
           {/* Location locked until the buy request is approved */}
-          {!canSeeLocation && (
+          {!canSeeLocation && !sold && (
             <div style={{ background:'rgba(59,130,246,0.08)', border:'1px solid rgba(59,130,246,0.35)', borderRadius:16, padding:20, textAlign:'center' }}>
               <Lock size={26} color="#60a5fa" style={{ marginBottom:8 }} />
               <h4 style={{ color:'#60a5fa', fontWeight:700, margin:'0 0 8px' }}>Exact location and directions are locked</h4>
@@ -230,6 +249,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
             </div>
           )}
 
+          {!sold && (<>
           {/* Contact the company */}
           <div style={{ background:'rgba(245,158,11,0.07)', border:'1px solid rgba(245,158,11,0.25)', borderRadius:16, padding:18 }}>
             <h4 style={{ color:'#f59e0b', marginBottom:12, fontWeight:700 }}>Interested? Contact {COMPANY_NAME}</h4>
@@ -249,6 +269,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
             </button>
           </div>
           <ShareMenu property={property} />
+          </>)}
 
           {canSeeLocation && (
           <button onClick={openDirections} style={{ width:'100%', padding:'14px', background:'linear-gradient(135deg,#1a73e8,#0f5fc8)', border:'none', color:'white', borderRadius:12, cursor:'pointer', fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>

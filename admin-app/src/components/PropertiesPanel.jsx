@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Trash2, Phone, Mail, User, Navigation, Calendar, Home, CheckCircle, XCircle, Clock, RotateCcw } from 'lucide-react';
+import { MapPin, Trash2, Phone, Mail, User, Navigation, Calendar, Home, CheckCircle, XCircle, Clock, RotateCcw, BadgeCheck } from 'lucide-react';
 import { typeLabel, areaText, digits } from '../utils/company';
 
 const box = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 18 };
@@ -7,6 +7,7 @@ const STATUS = {
   pending:  { color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', text: 'Waiting for approval', icon: <Clock size={13} /> },
   approved: { color: '#22c55e', bg: 'rgba(34,197,94,0.12)',  text: 'Live on website',      icon: <CheckCircle size={13} /> },
   rejected: { color: '#ef4444', bg: 'rgba(239,68,68,0.12)',  text: 'Rejected',             icon: <XCircle size={13} /> },
+  sold:     { color: '#a78bfa', bg: 'rgba(167,139,250,0.14)', text: 'Sold',                icon: <BadgeCheck size={13} /> },
 };
 // properties saved before approvals existed count as live
 export const statusOf = l => l.status || 'approved';
@@ -33,7 +34,7 @@ export default function PropertiesPanel({ listings, loading, freshIds, onRemove,
   return (
     <div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        {[['pending', 'Waiting for approval', count('pending')], ['approved', 'Live', count('approved')], ['rejected', 'Rejected', count('rejected')], ['all', 'All', listings.length]].map(([key, label, n]) => (
+        {[['pending', 'Waiting for approval', count('pending')], ['approved', 'Live', count('approved')], ['sold', 'Sold', count('sold')], ['rejected', 'Rejected', count('rejected')], ['all', 'All', listings.length]].map(([key, label, n]) => (
           <button key={key} onClick={() => setTab(key)}
             style={{ padding: '9px 18px', borderRadius: 50, border: tab === key ? 'none' : '1px solid rgba(255,255,255,0.12)', cursor: 'pointer', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.85rem', background: tab === key ? 'linear-gradient(135deg,#f59e0b,#ef4444)' : 'rgba(255,255,255,0.05)', color: tab === key ? 'white' : '#9ca3af' }}>
             {label} ({n})
@@ -94,7 +95,7 @@ export default function PropertiesPanel({ listings, loading, freshIds, onRemove,
                   </div>
 
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-                    {statusOf(l) !== 'approved' && (
+                    {(statusOf(l) === 'pending' || statusOf(l) === 'rejected') && (
                       <button onClick={() => onStatus(l, 'approved')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 18px', borderRadius: 50, border: 'none', background: 'linear-gradient(135deg,#22c55e,#16a34a)', color: 'white', cursor: 'pointer', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.84rem' }}><CheckCircle size={15} /> Approve & publish</button>
                     )}
                     {statusOf(l) === 'pending' && (
@@ -102,6 +103,14 @@ export default function PropertiesPanel({ listings, loading, freshIds, onRemove,
                     )}
                     {statusOf(l) === 'approved' && (
                       <button onClick={() => onStatus(l, 'pending')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 50, border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.05)', color: '#d1d5db', cursor: 'pointer', fontFamily: 'Poppins', fontWeight: 600, fontSize: '0.82rem' }}><RotateCcw size={14} /> Unpublish</button>
+                    )}
+                    {statusOf(l) === 'approved' && (
+                      <button onClick={() => { if (window.confirm(`Mark "${l.title}" as SOLD?\n\nIt stays on the website with a SOLD tag, and buyers cannot enquire about it.`)) onStatus(l, 'sold'); }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 18px', borderRadius: 50, border: 'none', background: 'linear-gradient(135deg,#a78bfa,#7c3aed)', color: 'white', cursor: 'pointer', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.84rem' }}><BadgeCheck size={15} /> Mark as SOLD</button>
+                    )}
+                    {statusOf(l) === 'sold' && (
+                      <button onClick={() => onStatus(l, 'approved')}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 50, border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.05)', color: '#d1d5db', cursor: 'pointer', fontFamily: 'Poppins', fontWeight: 600, fontSize: '0.82rem' }}><RotateCcw size={14} /> Mark available again</button>
                     )}                    {gps && <a href={gps} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 50, border: '1px solid rgba(96,165,250,0.5)', color: '#60a5fa', textDecoration: 'none', fontWeight: 700, fontSize: '0.82rem' }}><Navigation size={14} /> View on map</a>}
                     <button onClick={() => remove(l)} disabled={busyId === l.id}
                       style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 18px', borderRadius: 50, border: '1px solid rgba(239,68,68,0.5)', background: 'rgba(239,68,68,0.1)', color: '#ef4444', cursor: busyId === l.id ? 'wait' : 'pointer', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.84rem', opacity: busyId === l.id ? 0.6 : 1 }}>

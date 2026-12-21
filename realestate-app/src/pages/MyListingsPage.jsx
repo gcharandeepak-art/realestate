@@ -162,6 +162,7 @@ export default function MyListingsPage() {
                   {(() => {
                     const st = listing.status === 'pending' ? { t: '⏳ Waiting for admin approval', c: '#f59e0b', bg: 'rgba(10,10,10,0.85)' }
                              : listing.status === 'rejected' ? { t: '✕ Not approved', c: '#ef4444', bg: 'rgba(10,10,10,0.85)' }
+                             : listing.status === 'sold' ? { t: '🎉 Sold', c: '#a78bfa', bg: 'rgba(10,10,10,0.85)' }
                              : { t: '✓ Live', c: '#22c55e', bg: 'rgba(10,10,10,0.85)' };
                     return <div style={{ position:'absolute', top:12, left:12, background:st.bg, border:`1px solid ${st.c}`, color:st.c, padding:'4px 12px', borderRadius:50, fontSize:'0.76rem', fontWeight:700 }}>{st.t}</div>;
                   })()}                  <div style={{ position:'absolute', top:12, right:12, background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'4px 12px', borderRadius:50, fontSize:'0.78rem', fontWeight:700 }}>{typeLabel(listing.landType)}</div>
@@ -179,9 +180,11 @@ export default function MyListingsPage() {
                       <Eye size={14}/> {tl.view}
                     </Link>
                     )}
+                    {listing.status !== 'sold' && (
                     <Link to={`/edit-listing/${listing.id}`} style={{ flex:1, padding:'9px', background:'rgba(59,130,246,0.1)', border:'1px solid rgba(59,130,246,0.35)', borderRadius:10, color:'#60a5fa', textDecoration:'none', fontSize:'0.85rem', fontWeight:600, display:'flex', alignItems:'center', justifyContent:'center', gap:5 }}>
                       <Pencil size={14}/> Edit
                     </Link>
+                    )}
                     <button onClick={() => handleDelete(listing.id)}
                       style={{ flex:1, padding:'9px', background:'rgba(239,68,68,0.1)', border:'1px solid rgba(239,68,68,0.3)', borderRadius:10, color:'#ef4444', cursor:'pointer', fontFamily:'Poppins', fontSize:'0.85rem', fontWeight:600, display:'flex', alignItems:'center', justifyContent:'center', gap:5 }}>
                       <Trash2 size={14}/> {tl.delete}
@@ -189,6 +192,8 @@ export default function MyListingsPage() {
                   </div>
                   {isLive(listing)
                     ? <div style={{ marginTop:10 }}><ShareMenu property={listing} compact /></div>
+                    : listing.status === 'sold'
+                    ? <p style={{ marginTop:10, fontSize:'0.8rem', lineHeight:1.5, color:'#c4b5fd' }}>This property is sold. It stays on the website with a SOLD tag.</p>
                     : <p style={{ marginTop:10, fontSize:'0.8rem', lineHeight:1.5, color: listing.status === 'rejected' ? '#fca5a5' : '#fcd34d' }}>{listing.status === 'rejected' ? 'The admin did not approve this property. Call us for details, or edit it and it will be checked again.' : 'Buyers cannot see this yet. It goes live as soon as the admin approves it.'}</p>}
                 </div>
               </div>
