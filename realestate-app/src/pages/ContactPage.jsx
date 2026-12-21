@@ -32,10 +32,13 @@ const inp = { width: '100%', padding: '13px 14px', background: 'rgba(255,255,255
 const lbl = { display: 'flex', alignItems: 'center', gap: 6, color: '#d1d5db', marginBottom: 7, fontWeight: 600, fontSize: '0.86rem' };
 
 export default function ContactPage() {
-  const { currentUser } = useAuth();
+  const { currentUser, userRole } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const initial = params.get('type') === 'buy' ? 'buy' : 'sell';
+  // A seller account can only send sell requests and a buyer account only buy requests.
+  // Visitors who are not logged in can still pick either.
+  const lockedIntent = currentUser ? (userRole === 'seller' ? 'sell' : userRole === 'buyer' ? 'buy' : null) : null;
+  const initial = lockedIntent || (params.get('type') === 'buy' ? 'buy' : 'sell');
   const { mine, refresh, sellStatus, buyStatus } = useMyRequests();
 
   const [intent, setIntent] = useState(initial);
@@ -74,6 +77,7 @@ export default function ContactPage() {
     if (!currentUser) { toast.error('Please login or register first, so we can approve your request.'); navigate('/login'); return; }
     if (!form.name.trim() || !form.phone.trim()) { toast.error('Please enter your name and phone number'); return; }
     if (form.phone.replace(/\D/g, '').length < 10) { toast.error('Enter a valid 10-digit phone number'); return; }
+    if (lockedIntent && intent !== lockedIntent) { toast.error(`Your account is a ${userRole} account, so you can only send ${lockedIntent} requests.`); return; }
     if (status === 'pending')  { toast.error(`You already have a pending ${intent} request. Please wait for our approval.`); return; }
     if (status === 'approved') { toast.success(`Your ${intent} request is already approved ✅`); return; }
 
@@ -142,7 +146,7 @@ export default function ContactPage() {
           {/* Request form */}
           <Wrapper onSubmit={approved ? undefined : submit} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${cfg.color}55`, borderRadius: 22, padding: 'clamp(16px,5vw,28px)' }}>
             <div style={{ display: 'flex', background: 'rgba(255,255,255,0.05)', borderRadius: 12, padding: 4, gap: 4, marginBottom: 20 }}>
-              {Object.entries(INTENTS).map(([key, v]) => (
+              {Object.entries(INTENTS).filter(([key]) => !lockedIntent || key === lockedIntent).map(([key, v]) => (
                 <button type="button" key={key} onClick={() => { setIntent(key); setSent(null); }}
                   style={{ flex: 1, padding: '11px 8px', border: 'none', borderRadius: 9, cursor: 'pointer', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.9rem', background: intent === key ? `linear-gradient(135deg,${v.color},${key === 'sell' ? '#ef4444' : '#8b5cf6'})` : 'transparent', color: intent === key ? 'white' : '#9ca3af' }}>
                   {v.emoji} {v.label}

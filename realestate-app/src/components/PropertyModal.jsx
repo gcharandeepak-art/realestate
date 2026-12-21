@@ -14,7 +14,8 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
   const tp = t.prop;
   const [mapLoaded, setMapLoaded] = useState(false);
   const [showMap, setShowMap]     = useState(false);
-  const { currentUser } = useAuth();
+  const { currentUser, userRole } = useAuth();
+  const isSellerAccount = Boolean(currentUser) && userRole === 'seller';
   const { canBuy, buyStatus } = useMyRequests();
   const [imgIdx, setImgIdx]     = useState(0);
   const [downPct, setDownPct]     = useState(20);
@@ -129,13 +130,17 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
               <Lock size={26} color="#60a5fa" style={{ marginBottom:8 }} />
               <h4 style={{ color:'#60a5fa', fontWeight:700, margin:'0 0 8px' }}>Exact location and directions are locked</h4>
               <p style={{ color:'#9ca3af', fontSize:'0.88rem', lineHeight:1.65, margin:'0 0 14px' }}>
-                {buyStatus === 'pending'
+                {isSellerAccount
+                  ? 'This is a seller account, so it cannot send buy requests. To buy a property, use a buyer account.'
+                  : buyStatus === 'pending'
                   ? 'Your buy request is pending. Once our team approves it, the map and directions unlock here.'
                   : 'Send us a buy request. Once our team approves it, you get the exact GPS location, map and Google Maps directions.'}
               </p>
+              {!isSellerAccount && (
               <Link to="/contact?type=buy" style={{ display:'inline-block', background:'linear-gradient(135deg,#3b82f6,#8b5cf6)', color:'white', textDecoration:'none', padding:'10px 24px', borderRadius:50, fontWeight:700, fontSize:'0.9rem' }}>
                 {buyStatus === 'pending' ? 'View my request' : 'Send buy request'}
               </Link>
+              )}
             </div>
           )}
           {/* GPS */}

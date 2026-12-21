@@ -54,6 +54,8 @@ export default function Navbar() {
   }
 
   const isSeller   = userRole === 'seller';
+  // a seller account only sells, a buyer account only buys
+  const contactLabel = !currentUser ? 'Sell / Buy with us' : isSeller ? 'Sell with us' : 'Buy with us';
   const roleColor  = isSeller ? '#f59e0b' : '#3b82f6';
   const roleGrad   = isSeller ? '#f59e0b,#ef4444' : '#3b82f6,#8b5cf6';
   const firstName  = currentUser?.name?.trim().split(' ')[0] || '';
@@ -108,7 +110,7 @@ export default function Navbar() {
         <Link to="/contact" style={{ color: '#ccc', textDecoration: 'none', fontWeight: 600, fontSize: '0.88rem', whiteSpace: 'nowrap' }}
           onMouseEnter={e => e.currentTarget.style.color = '#f59e0b'}
           onMouseLeave={e => e.currentTarget.style.color = '#ccc'}>
-          Sell / Buy with us
+          {contactLabel}
         </Link>
         )}
 
@@ -286,7 +288,7 @@ export default function Navbar() {
             </Link>
             {!alreadyApproved && (
               <Link to="/contact" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.05)', color: '#e5e7eb', textDecoration: 'none', fontWeight: 600, fontSize: '0.92rem' }}>
-                <Phone size={17} color="#f59e0b" /> Sell / Buy with us
+                <Phone size={17} color="#f59e0b" /> {contactLabel}
               </Link>
             )}
             {!currentUser && (

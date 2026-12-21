@@ -29,6 +29,9 @@ export default function WorkWithUs() {
 
   // Once the admin has approved this user (as seller or as buyer) this section is not needed any more
   if (currentUser && (userRole === 'seller' ? sellStatus : buyStatus) === 'approved') return null;
+  // a seller account only sees the SELL card, a buyer account only the BUY card
+  const only = currentUser ? (userRole === 'seller' ? 'sell' : userRole === 'buyer' ? 'buy' : null) : null;
+  const cards = only ? CARDS.filter(c => c.key === only) : CARDS;
   return (
     <section style={{ padding: 'clamp(40px,8vw,70px) var(--pad-x) 20px', background: '#0a0a0a' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
@@ -41,7 +44,7 @@ export default function WorkWithUs() {
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 24 }}>
-          {CARDS.map(c => (
+          {cards.map(c => (
             <div key={c.key} style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${c.color}55`, borderRadius: 22, padding: 28 }}>
               <div style={{ width: 54, height: 54, borderRadius: 16, background: c.grad, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>{c.icon}</div>
               <h3 style={{ color: 'white', fontWeight: 800, fontSize: '1.3rem', marginBottom: 10 }}>{c.title}</h3>

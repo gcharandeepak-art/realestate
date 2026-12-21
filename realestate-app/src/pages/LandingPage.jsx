@@ -57,7 +57,7 @@ export default function LandingPage() {
             <Link to="/listings" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '14px clamp(22px,6vw,36px)', borderRadius: 50, fontWeight: 700, fontSize: '1.05rem', boxShadow: '0 10px 30px rgba(245,158,11,0.4)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               {tl.browse}
             </Link>
-            {!(approved && userRole !== 'seller') && (
+            {userRole !== 'buyer' && (
             <Link to={canSell ? '/add-listing' : '/contact?type=sell'} style={{ background: 'transparent', color: 'white', textDecoration: 'none', padding: '14px clamp(22px,6vw,36px)', borderRadius: 50, fontWeight: 700, fontSize: '1.05rem', border: '2px solid rgba(255,255,255,0.3)', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               {canSell ? '➕ Add Property' : tl.list}
             </Link>
@@ -76,7 +76,7 @@ export default function LandingPage() {
       {/* SELL YOUR PROPERTY BANNER (replaces the old stats section) */}
       <WorkWithUs />
 
-      {!approved && <SellBanner tl={tl} userRole={userRole} />}
+      {!approved && userRole !== 'buyer' && <SellBanner tl={tl} userRole={userRole} />}
 
       {/* FEATURES */}
       <section style={{ padding: 'clamp(56px,9vw,100px) var(--pad-x)' }}>

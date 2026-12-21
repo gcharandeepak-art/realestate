@@ -14,8 +14,8 @@ export default function Footer() {
 
   const links = [
     { to: '/listings', label: tl.footFind },
-    { to: '/contact?type=sell', label: 'Sell your property with us' },
-    { to: '/contact?type=buy',  label: 'Buy a property with us' },
+    userRole !== 'buyer'  && { to: '/contact?type=sell', label: 'Sell your property with us' },
+    userRole !== 'seller' && { to: '/contact?type=buy',  label: 'Buy a property with us' },
     { to: '/contact',           label: 'Contact us' },
     userRole === 'seller'
       ? { to: '/my-listings', label: t.nav.myListings }
