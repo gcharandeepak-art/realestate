@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { LangProvider } from './context/LangContext';
@@ -7,11 +7,12 @@ import Navbar from './components/Navbar';
 import IntroScreen from './components/IntroScreen';
 import Footer from './components/Footer';
 import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
-import ListingsPage from './pages/ListingsPage';
-import AddListingPage from './pages/AddListingPage';
-import MyListingsPage from './pages/MyListingsPage';
-import ContactPage from './pages/ContactPage';
+// Other pages load when first opened, so the app starts faster
+const LoginPage      = lazy(() => import('./pages/LoginPage'));
+const ListingsPage   = lazy(() => import('./pages/ListingsPage'));
+const AddListingPage = lazy(() => import('./pages/AddListingPage'));
+const MyListingsPage = lazy(() => import('./pages/MyListingsPage'));
+const ContactPage    = lazy(() => import('./pages/ContactPage'));
 import FloatingContact from './components/FloatingContact';
 import RequestWatcher from './components/RequestWatcher';
 import InstallButton from './components/InstallButton';
@@ -43,6 +44,7 @@ function AppRoutes() {
   return (
     <>
       <Navbar />
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a0a0a' }} />}>
       <Routes>
         <Route path="/"            element={<LandingPage />} />
         <Route path="/login"       element={<LoginPage />} />
@@ -53,6 +55,7 @@ function AppRoutes() {
         <Route path="/my-listings" element={<ProtectedRoute><MyListingsPage /></ProtectedRoute>} />
         <Route path="*"            element={<Navigate to="/" />} />
       </Routes>
+      </Suspense>
       <Footer />
       <FloatingContact />
       <RequestWatcher />
