@@ -1,6 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { setIntroCover } from './utils/introCover';
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { LangProvider } from './context/LangContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -19,12 +19,22 @@ import RequestWatcher from './components/RequestWatcher';
 import InstallButton from './components/InstallButton';
 import lenis from './utils/smoothScroll';
 
-function ProtectedRoute({ children }) {
+// Visitors who are not logged in are sent to the login page, and come back here after logging in
+function ProtectedRoute({ children, message }) {
   const { currentUser } = useAuth();
-  if (!currentUser) return <Navigate to="/login" replace />;
+  const location = useLocation();
+  if (!currentUser) return <Navigate to="/login" replace state={{ from: location.pathname + location.search, message }} />;
   return children;
 }
 
+// Every page change starts at the top (otherwise the next page opens at the same scroll position, e.g. the bottom)
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else window.scrollTo(0, 0);
+  }, [pathname, search]);
+  return null;
+}
 function AppRoutes() {
   const navigate = useNavigate();
 
@@ -93,11 +103,12 @@ function AppMain() {
   return (
     <>
       <Navbar />
+      <ScrollToTop />
       <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a0a0a' }} />}>
       <Routes>
         <Route path="/"            element={<LandingPage />} />
         <Route path="/login"       element={<LoginPage />} />
-        <Route path="/contact"     element={<ContactPage />} />
+        <Route path="/contact"     element={<ProtectedRoute message="Please login or register first to sell or buy with us."><ContactPage /></ProtectedRoute>} />
         <Route path="/listings"    element={<ListingsPage />} />
         <Route path="/add-listing" element={<ProtectedRoute><AddListingPage /></ProtectedRoute>} />
         <Route path="/edit-listing/:id" element={<ProtectedRoute><AddListingPage /></ProtectedRoute>} />

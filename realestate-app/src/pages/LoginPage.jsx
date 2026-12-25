@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
 import { Home, ArrowLeft, ArrowRight, User, Mail, Phone, MapPin, CheckCircle, Loader, Lock, LogIn, Camera, Eye, EyeOff } from 'lucide-react';
@@ -48,6 +48,9 @@ export default function LoginPage() {
   const { t } = useLang();
   const tl = t.login;
   const navigate = useNavigate();
+  const location = useLocation();
+  const backTo = location.state?.from || null;
+  useEffect(() => { if (location.state?.message) toast(location.state.message, { icon: '🔒', id: 'login-needed' }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // step: 'role' | 'seller-form' | 'buyer-form'
   // subStep (inside form): 'register' | 'login'
@@ -97,7 +100,7 @@ export default function LoginPage() {
       const { confirm, ...data } = form; // eslint-disable-line no-unused-vars
       await registerUser(role, { ...data, photo });
       toast.success(`Welcome, ${form.name}! Account created 🎉`);
-      navigate(role === 'seller' ? '/my-listings' : '/');
+      navigate(backTo || (role === 'seller' ? '/my-listings' : '/'), { replace: !!backTo });
     } catch (err) {
       if (err.message === 'EMAIL_EXISTS') {
         toast.error('This email is already registered. Please login.');
@@ -119,7 +122,7 @@ export default function LoginPage() {
       const { user, passwordWasSet } = await loginUser(loginEmail, loginPassword);
       if (passwordWasSet) toast('This account had no password, so the one you entered is now saved as its password.', { icon: '🔑', duration: 6000 });
       toast.success(`Welcome back, ${user.name}! 👋`);
-      navigate(user.role === 'seller' ? '/my-listings' : '/');
+      navigate(backTo || (user.role === 'seller' ? '/my-listings' : '/'), { replace: !!backTo });
     } catch (err) {
       if (err.message === 'NOT_FOUND') toast.error('Email not registered. Please register first.');
       else if (err.message === 'WRONG_PASSWORD') toast.error('Incorrect password. Please try again.');
