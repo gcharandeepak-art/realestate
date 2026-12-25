@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import InstallButton from './InstallButton';
 import { Home, UserPlus, ArrowRight, Shield, MapPin, TrendingUp, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -18,25 +18,52 @@ const BUILDINGS = [
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function IntroScreen({ onFinish }) {
+// Timeline (ms from opening): logo 0.15-1s, "Balaji" ~1-1.6s, tagline ~1.7-2.6s, then the 3D fly-through.
+const AUTO_LEAVE_MS = 3000;   // when the intro moves on by itself (change this number to make it shorter / longer)
+const PREPARE_MS    = 1200;   // the home page is built behind the intro from here, so the transition stays smooth
+const LEAVE_MS      = 1150;   // length of the fly-through
+
+// onPrepare(): build the app behind the intro. onLeave(path): the fly-through starts (app animates in underneath).
+// onFinish(): fly-through done, remove the intro.
+export default function IntroScreen({ onPrepare, onLeave, onFinish }) {
   const { currentUser, userRole } = useAuth();
   const { lang, setLang, t } = useLang();
   const tl = t.landing;
+  const reduce = useMemo(prefersReducedMotion, []);
 
-  const [phase, setPhase] = useState(prefersReducedMotion() ? 1 : 0); // 1 = actions visible
+  const [phase, setPhase] = useState(reduce ? 1 : 0); // 1 = buttons visible
+  const [paused, setPaused] = useState(reduce);        // a tap stops the automatic move on
   const [leaving, setLeaving] = useState(false);
-
-  // Reveal the buttons once the opening scene has played
-  useEffect(() => {
-    if (phase === 1) return;
-    const id = setTimeout(() => setPhase(1), 2600);
-    return () => clearTimeout(id);
-  }, [phase]);
+  const leavingRef = useRef(false);
 
   function go(path) {
-    if (leaving) return;
+    if (leavingRef.current) return;
+    leavingRef.current = true;
     setLeaving(true);
-    setTimeout(() => onFinish(path), 520);
+    onLeave?.(path || '/');
+    setTimeout(() => onFinish?.(), reduce ? 0 : LEAVE_MS);
+  }
+
+  useEffect(() => {
+    if (reduce) return undefined;
+    const prep = setTimeout(() => onPrepare?.(), PREPARE_MS);
+    return () => clearTimeout(prep);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // move on by itself, unless the visitor tapped the screen (to pick a language, login, install...)
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setTimeout(() => go('/'), AUTO_LEAVE_MS);
+    return () => clearTimeout(id);
+  }, [paused]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [armed, setArmed] = useState(reduce);   // buttons take taps only once they have appeared
+  function stay() {
+    if (leavingRef.current || paused) return;
+    setPaused(true);
+    setPhase(1);
+    // the tap that revealed the buttons must not also press the button that appears under the finger
+    setTimeout(() => setArmed(true), 550);
   }
 
   const stars = useMemo(() => Array.from({ length: 70 }, () => ({
@@ -59,7 +86,11 @@ export default function IntroScreen({ onFinish }) {
   const isSeller = userRole === 'seller';
 
   return (
-    <div className={`in-root ${leaving ? 'leaving' : ''}`}>
+    <div className={`in-root ${leaving ? 'leaving' : ''}`} onPointerDown={stay}>
+      {/* gold light burst in the middle of the fly-through */}
+      <div className="in-flash" aria-hidden="true" />
+      {/* thin gold line: time left before the intro moves on (gone once the visitor taps) */}
+      {!paused && !leaving && <div className="in-timer" style={{ animationDuration: `${AUTO_LEAVE_MS}ms` }} aria-hidden="true" />}
       {/* ─── backdrop layers ─── */}
       <div className="in-stars">
         {stars.map((s, i) => (
@@ -125,7 +156,7 @@ export default function IntroScreen({ onFinish }) {
 
         <p className="in-tag">{tl.introTag}</p>
 
-        <div className={`in-reveal ${phase === 1 ? 'show' : ''}`}>
+        <div className={`in-reveal ${phase === 1 ? 'show' : ''} ${armed ? 'armed' : ''}`}>
           {currentUser ? (
             <div className="in-welcome">
               <Avatar user={currentUser} size={44} gradient={isSeller ? '#f59e0b,#ef4444' : '#3b82f6,#8b5cf6'} border="2px solid rgba(255,255,255,0.35)" />
@@ -168,9 +199,34 @@ export default function IntroScreen({ onFinish }) {
           position: fixed; inset: 0; z-index: 5000; overflow: hidden;
           background: radial-gradient(ellipse at 50% 100%, #1c1206 0%, #0a0a0a 60%);
           font-family: 'Poppins', sans-serif; color: white;
-          transition: opacity .55s ease, transform .55s ease;
         }
-        .in-root.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+        /* ── 3D fly-through when leaving ──
+           the logo and name rush towards the viewer, stars streak outwards (warp), the city and floor
+           drop away, a gold light bursts, and the intro dissolves into the home page behind it */
+        .in-root.leaving { pointer-events: none; animation: inOut ${LEAVE_MS}ms ease forwards; }
+        .in-root.leaving .in-content { animation: inDive ${LEAVE_MS}ms cubic-bezier(.55,0,.25,1) forwards; }
+        .in-root.leaving .in-stars   { animation: inWarp ${LEAVE_MS}ms cubic-bezier(.5,0,.3,1) forwards; }
+        .in-root.leaving .in-city    { animation: inCityAway ${LEAVE_MS}ms cubic-bezier(.5,0,.3,1) forwards; }
+        .in-root.leaving .in-floor   { animation: inFloorAway ${LEAVE_MS}ms cubic-bezier(.5,0,.3,1) forwards; }
+        .in-root.leaving .in-pin, .in-root.leaving .in-top { transition: opacity .3s ease; opacity: 0 !important; }
+        .in-root.leaving .in-flash   { animation: inFlash ${LEAVE_MS}ms ease-out forwards; }
+        .in-stars { position: absolute; inset: 0; transform-origin: 50% 40%; }
+        .in-flash { position: absolute; z-index: 7; left: 50%; top: 40%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; border-radius: 50%;
+          background: radial-gradient(circle, rgba(255,236,190,.95) 0%, rgba(245,158,11,.55) 18%, rgba(239,68,68,.15) 38%, transparent 60%);
+          opacity: 0; transform: scale(.15); pointer-events: none; }
+        .in-timer { position: absolute; z-index: 9; left: 0; bottom: 0; height: 3px; width: 100%; transform-origin: left;
+          background: linear-gradient(90deg, #f59e0b, #ef4444); box-shadow: 0 0 12px rgba(245,158,11,.7);
+          transform: scaleX(0); animation-name: inTimer; animation-timing-function: linear; animation-fill-mode: forwards; }
+
+        @keyframes inOut       { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes inDive      { 0% { transform: perspective(900px) translateZ(0); opacity: 1; }
+                                 70% { opacity: 1; }
+                                 100% { transform: perspective(900px) translateZ(720px); opacity: 0; } }
+        @keyframes inWarp      { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+        @keyframes inCityAway  { to { transform: perspective(700px) translateY(55%) rotateX(38deg); opacity: 0; } }
+        @keyframes inFloorAway { to { transform: perspective(360px) rotateX(80deg) translateY(30%); opacity: 0; } }
+        @keyframes inFlash     { 0% { opacity: 0; transform: scale(.15); } 45% { opacity: .9; transform: scale(.75); } 100% { opacity: 0; transform: scale(1.25); } }
+        @keyframes inTimer     { to { transform: scaleX(1); } }
 
         /* stars */
         .in-stars span { position: absolute; border-radius: 50%; background: #fff; opacity: .2; animation: inTwinkle 3.4s ease-in-out infinite; }
@@ -245,7 +301,8 @@ export default function IntroScreen({ onFinish }) {
 
         /* revealed block */
         .in-reveal { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; margin-top: 24px; opacity: 0; transform: translateY(26px); pointer-events: none; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.9,.25,1); }
-        .in-reveal.show { opacity: 1; transform: none; pointer-events: auto; }
+        .in-reveal.show { opacity: 1; transform: none; }
+        .in-reveal.show.armed { pointer-events: auto; }
 
         .in-welcome { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 1.05rem; color: #e5e7eb; }
         .in-welcome strong { color: #f59e0b; }

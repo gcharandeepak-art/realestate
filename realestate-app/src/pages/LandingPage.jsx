@@ -2,6 +2,7 @@ import React, { useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
+import Safe3D from '../components/Safe3D';
 // The 3D parts (three.js, ~1 MB) load separately, so the page itself opens fast on phones.
 const Scene3D = lazy(() => import('../components/Scene3D'));
 const GoldLogo3D = lazy(() => import('../components/GoldLogo3D'));
@@ -41,7 +42,7 @@ export default function LandingPage() {
 
       {/* HERO */}
       <section style={{ position: 'relative', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-        <Suspense fallback={null}><Scene3D /></Suspense>
+        <Safe3D><Suspense fallback={null}><Scene3D /></Suspense></Safe3D>
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'radial-gradient(ellipse at center,rgba(10,10,10,0.3) 0%,rgba(10,10,10,0.7) 100%)' }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '30%', zIndex: 1, background: 'linear-gradient(to top,#0a0a0a,transparent)' }} />
 
@@ -74,7 +75,7 @@ export default function LandingPage() {
 
       {/* GOLD 3D LOGO (trial; remove this line to take it out) */}
       {/* placeholder keeps the same height while the 3D code downloads, so the page does not jump */}
-      <Suspense fallback={<div style={{ height: window.innerWidth <= 768 ? 'clamp(400px, 64vh, 540px)' : '100vh', minHeight: window.innerWidth <= 768 ? 0 : 560, background: '#0a0a0a' }} />}><GoldLogo3D /></Suspense>
+      <Safe3D><Suspense fallback={<div style={{ height: window.innerWidth <= 768 ? 'clamp(400px, 64vh, 540px)' : '100vh', minHeight: window.innerWidth <= 768 ? 0 : 560, background: '#0a0a0a' }} />}><GoldLogo3D /></Suspense></Safe3D>
 
       {/* ALL PROPERTIES FOR SALE (visible to everyone) */}
       <LandsForSale />

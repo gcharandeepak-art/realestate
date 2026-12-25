@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Stars, MeshDistortMaterial, Sphere } from '@react-three/drei';
 import * as THREE from 'three';
 import FpsCap from './FpsCap';
+import { useIntroCover } from '../utils/introCover';
 
 // Animated 3D House
 function House3D({ position, scale = 1 }) {
@@ -118,6 +119,7 @@ function Ring({ position }) {
 export default function Scene3D() {
   const wrapRef = useRef();
   const [visible, setVisible] = useState(true);
+  const covered = useIntroCover();
   const isMobile = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches, []);
 
   // stop rendering frames when the hero is scrolled out of view (saves a lot of work while scrolling)
@@ -135,11 +137,13 @@ export default function Scene3D() {
         camera={{ position: [0, 2, 8], fov: 60 }}
         dpr={isMobile ? 1 : [1, 1.5]}
         gl={{ antialias: !isMobile, powerPreference: 'high-performance' }}
-        frameloop={!visible ? 'never' : isMobile ? 'demand' : 'always'}
+        // behind the intro: 'demand' draws one frame (so shaders are ready), then waits
+        frameloop={covered ? 'demand' : !visible ? 'never' : isMobile ? 'demand' : 'always'}
         style={{ background: 'transparent', pointerEvents: 'none', touchAction: 'pan-y' }}
       >
         {/* phones: draw at 30 fps so scrolling stays smooth */}
-        <FpsCap fps={30} active={visible && isMobile} />
+        {/* behind the intro / during the fly-in: just 2 frames a second, so a fresh picture is ready */}
+        <FpsCap fps={covered ? 2 : 30} active={covered || (visible && isMobile)} />
         {/* Lighting */}
         <ambientLight intensity={0.4} />
         <pointLight position={[5, 5, 5]} intensity={1.5} color="#f59e0b" />

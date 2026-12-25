@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import FpsCap from './FpsCap';
+import { useIntroCover } from '../utils/introCover';
 
 // Trial: the Balaji logo as a solid gold 3D emblem, revealed with a turn and a sweeping light,
 // surrounded by floating gold dust. Remove the <GoldLogo3D /> line in LandingPage.jsx to take it out.
@@ -160,10 +161,13 @@ export default function GoldLogo3D() {
   const [mounted, setMounted] = useState(false);   // close to the screen: create the 3D early, so its setup
                                                    // (textures, shaders) is done before it scrolls into view
   const isMobile = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches, []);
+  const covered = useIntroCover();
 
   useEffect(() => {
     const el = secRef.current;
     if (!el) return;
+    // never during the opening intro / fly-in: that time belongs to the transition
+    if (covered) return;
     // Set the 3D up while the phone is idle right after the page opens (visitors look at the hero first),
     // instead of in the middle of a scroll where the setup would show up as a jerk.
     // If someone scrolls down very fast, the "near" observer starts it anyway.
@@ -184,7 +188,7 @@ export default function GoldLogo3D() {
     return () => {
       if (window.cancelIdleCallback && window.requestIdleCallback) window.cancelIdleCallback(idle); else window.clearTimeout(idle);
       near.disconnect(); io.disconnect(); el.removeEventListener('mousemove', onMove); el.removeEventListener('mouseleave', onLeave); };
-  }, [isMobile]);
+  }, [isMobile, covered]);
 
   return (
     <section ref={secRef} className={`gl-sec ${seen ? 'in' : ''}`}>

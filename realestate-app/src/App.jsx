@@ -1,4 +1,5 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { setIntroCover } from './utils/introCover';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { LangProvider } from './context/LangContext';
@@ -16,6 +17,7 @@ const ContactPage    = lazy(() => import('./pages/ContactPage'));
 import FloatingContact from './components/FloatingContact';
 import RequestWatcher from './components/RequestWatcher';
 import InstallButton from './components/InstallButton';
+import lenis from './utils/smoothScroll';
 
 function ProtectedRoute({ children }) {
   const { currentUser } = useAuth();
@@ -32,15 +34,62 @@ function AppRoutes() {
     const forced = new URLSearchParams(window.location.search).has('intro');
     return !forced && sessionStorage.getItem('dl_intro') === '1';
   });
+  // 'none'     : intro playing, app not built yet
+  // 'behind'   : app built behind the intro (clipped to one screen, 3D paused)
+  // 'entering' : intro flies away, app comes forward out of the depth
+  // 'done'     : normal app
+  const [stage, setStage] = useState(introDone ? 'done' : 'none');
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  function finishIntro(path) {
+  // the app's 3D stays paused while covered and during the fly-in, and resumes a moment after it has landed
+  useEffect(() => {
+    if (stage === 'behind' || stage === 'entering') { setIntroCover(true); return undefined; }
+    const id = setTimeout(() => setIntroCover(false), stage === 'done' ? 300 : 0);
+    return () => clearTimeout(id);
+  }, [stage]);
+
+  function leaveIntro(path) {
     sessionStorage.setItem('dl_intro', '1');
-    setIntroDone(true);
-    navigate(path || '/', { replace: true });
+    if (path && path !== window.location.pathname) navigate(path, { replace: true });
+    if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0);
+    setStage(reduceMotion ? 'done' : 'entering');
   }
 
-  if (!introDone) return <IntroScreen onFinish={finishIntro} />;
+  const shellClass = stage === 'behind' ? 'app-stage' : stage === 'entering' ? 'app-stage app-enter' : undefined;
 
+  return (
+    <>
+      {stage !== 'none' && (
+        <div className={shellClass}
+          onAnimationEnd={e => { if (e.target === e.currentTarget) setStage('done'); }}>
+          <AppMainMemo />
+        </div>
+      )}
+      {!introDone && (
+        <IntroScreen
+          onPrepare={() => setStage(s => (s === 'none' ? 'behind' : s))}
+          onLeave={leaveIntro}
+          onFinish={() => setIntroDone(true)} />
+      )}
+      <style>{`
+        /* While behind the intro and while flying in, the app is clipped to one screen: the page layout is
+           settled before the transition starts, and the 3D layer is only screen-sized (light on phones). */
+        .app-stage { height: 100vh; overflow: hidden; }
+        /* home page comes forward out of the depth as the intro flies away */
+        .app-enter { transform-origin: 50% 40vh; animation: appEnter 1s cubic-bezier(.2,.8,.2,1) .4s both; }
+        @keyframes appEnter {
+          from { opacity: 0; transform: perspective(1200px) translateZ(-520px) rotateX(12deg); }
+          to   { opacity: 1; transform: none; }
+        }
+      `}</style>
+    </>
+  );
+}
+
+// The app never needs to re-render just because the intro changed stage
+const AppMainMemo = React.memo(function AppMainMemoInner() { return <AppMain />; });
+
+function AppMain() {
   return (
     <>
       <Navbar />
