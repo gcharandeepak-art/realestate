@@ -42,13 +42,13 @@ export default function LandingPage() {
       {/* HERO */}
       <section style={{ position: 'relative', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <Safe3D><Suspense fallback={null}><Scene3D /></Suspense></Safe3D>
-        <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'radial-gradient(ellipse at center,rgba(11,18,38,0.3) 0%,rgba(11,18,38,0.7) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'radial-gradient(ellipse at center,rgba(11,18,38,0.35) 0%,rgba(11,18,38,0.65) 100%)' }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '30%', zIndex: 1, background: 'linear-gradient(to top,#0b1226,transparent)' }} />
 
         <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '0 20px', maxWidth: 820 }}>
           <h1 className="aol" style={{ fontSize: 'clamp(2.4rem,7vw,4.8rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 20, color: 'white' }}>
             {tl.title1}<br />
-            <span style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            <span style={{ background: 'linear-gradient(135deg,#60a5fa,#f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               {tl.title2}
             </span>
           </h1>
@@ -85,7 +85,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.7rem,6.5vw,2.5rem)', fontWeight: 800, marginBottom: 16, color: 'white' }}>
             {tl.whyTitle}{' '}
-            <span style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Balaji Properties &amp; Lands?</span>
+            <span style={{ background: 'linear-gradient(135deg,#60a5fa,#f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Balaji Properties &amp; Lands?</span>
           </h2>
           <p style={{ textAlign: 'center', color: '#9ca3af', marginBottom: 60, fontSize: '1.1rem' }}>{tl.whySub}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 24 }}>

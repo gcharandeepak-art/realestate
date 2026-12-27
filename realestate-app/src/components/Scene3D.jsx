@@ -1,118 +1,131 @@
-import React, { useRef, useMemo, useState, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Stars, MeshDistortMaterial, Sphere } from '@react-three/drei';
+import React, { useRef, useMemo, useState, useEffect, useLayoutEffect } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Stars } from '@react-three/drei';
 import * as THREE from 'three';
 import FpsCap from './FpsCap';
 import { useIntroCover } from '../utils/introCover';
 
-// Animated 3D House
-function House3D({ position, scale = 1 }) {
+const BLUE = '#3b82f6';
+const GOLD = '#f59e0b';
+const GOLD_TOWER = '#fcd34d';
+
+// Glowing "city of towers": a grid of towers that slowly rise and fall like a skyline equalizer.
+// Mostly blue, a few gold ones. Drawn as one InstancedMesh, so it stays light on phones.
+function TowerCity({ size, spacing }) {
+  const meshRef = useRef();
+  const count = size * size;
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  // base height + animation phase for every tower (fixed values, so the skyline is the same each visit)
+  const towers = useMemo(() => {
+    const list = [];
+    const half = (size - 1) / 2;
+    for (let ix = 0; ix < size; ix++) {
+      for (let iz = 0; iz < size; iz++) {
+        const i = ix * size + iz;
+        const r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;       // pseudo-random 0..1
+        const dist = Math.hypot(ix - half, iz - half) / half;             // taller toward the middle
+        list.push({
+          x: (ix - half) * spacing, z: (iz - half) * spacing,
+          h: 0.35 + r * 1.6 + Math.max(0, 1 - dist) * 1.6,
+          phase: r * 6.28,
+          gold: r > 0.86,
+        });
+      }
+    }
+    return list;
+  }, [size, spacing]);
+
+  useLayoutEffect(() => {
+    const m = meshRef.current;
+    if (!m) return;
+    const c = new THREE.Color();
+    towers.forEach((t, i) => m.setColorAt(i, c.set(t.gold ? GOLD_TOWER : BLUE)));
+    m.instanceColor.needsUpdate = true;
+  }, [towers]);
+
+  useFrame(state => {
+    const m = meshRef.current;
+    if (!m) return;
+    const time = state.clock.elapsedTime;
+    towers.forEach((t, i) => {
+      const h = t.h * (1 + 0.22 * Math.sin(time * 1.1 + t.phase));
+      dummy.position.set(t.x, h / 2, t.z);
+      dummy.scale.set(0.62, h, 0.62);
+      dummy.updateMatrix();
+      m.setMatrixAt(i, dummy.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  });
+
+  return (
+    <instancedMesh ref={meshRef} args={[null, null, count]}>
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial color="#ffffff" metalness={0.55} roughness={0.28} emissive="#1e3a8a" emissiveIntensity={0.45} />
+    </instancedMesh>
+  );
+}
+
+// Gold dust drifting upward above the city
+function GoldDust({ count }) {
+  const ref = useRef();
+  const positions = useMemo(() => {
+    const a = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      a[i * 3]     = (Math.random() - 0.5) * 16;
+      a[i * 3 + 1] = Math.random() * 7;
+      a[i * 3 + 2] = (Math.random() - 0.5) * 16;
+    }
+    return a;
+  }, [count]);
+
+  useFrame((_, dt) => {
+    const p = ref.current?.geometry.attributes.position;
+    if (!p) return;
+    for (let i = 0; i < count; i++) {
+      let y = p.array[i * 3 + 1] + dt * 0.25;
+      if (y > 7) y = 0;
+      p.array[i * 3 + 1] = y;
+    }
+    p.needsUpdate = true;
+  });
+
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial color={GOLD} size={0.06} sizeAttenuation transparent opacity={0.85} depthWrite={false} />
+    </points>
+  );
+}
+
+// Whole scene: the city turns slowly, with a floor grid and a thin gold ring around it
+function CityScene({ isMobile }) {
   const groupRef = useRef();
-  
-  useFrame((state) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.3;
-    }
-  });
-
-  return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <group ref={groupRef} position={position} scale={scale}>
-        {/* House Body */}
-        <mesh position={[0, 0, 0]} castShadow>
-          <boxGeometry args={[2, 1.5, 1.5]} />
-          <meshStandardMaterial color="#f59e0b" metalness={0.3} roughness={0.4} />
-        </mesh>
-        {/* Roof */}
-        <mesh position={[0, 1.3, 0]} castShadow>
-          <coneGeometry args={[1.6, 1.2, 4]} />
-          <meshStandardMaterial color="#2563eb" metalness={0.2} roughness={0.5} />
-        </mesh>
-        {/* Door */}
-        <mesh position={[0, -0.3, 0.76]}>
-          <boxGeometry args={[0.4, 0.8, 0.05]} />
-          <meshStandardMaterial color="#92400e" />
-        </mesh>
-        {/* Windows */}
-        <mesh position={[-0.6, 0.2, 0.76]}>
-          <boxGeometry args={[0.4, 0.4, 0.05]} />
-          <meshStandardMaterial color="#bfdbfe" metalness={0.8} roughness={0.1} />
-        </mesh>
-        <mesh position={[0.6, 0.2, 0.76]}>
-          <boxGeometry args={[0.4, 0.4, 0.05]} />
-          <meshStandardMaterial color="#bfdbfe" metalness={0.8} roughness={0.1} />
-        </mesh>
-        {/* Ground */}
-        <mesh position={[0, -0.9, 0]} receiveShadow>
-          <cylinderGeometry args={[1.5, 1.5, 0.1, 32]} />
-          <meshStandardMaterial color="#16a34a" metalness={0.1} roughness={0.8} />
-        </mesh>
-      </group>
-    </Float>
-  );
-}
-
-// Floating land plots
-function LandPlot({ position }) {
-  const meshRef = useRef();
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y += 0.005;
-    }
-  });
-
-  return (
-    <Float speed={1.5} floatIntensity={0.5}>
-      <mesh ref={meshRef} position={position}>
-        <boxGeometry args={[1.2, 0.1, 1.2]} />
-        <meshStandardMaterial color="#22c55e" metalness={0.2} roughness={0.6} />
-      </mesh>
-    </Float>
-  );
-}
-
-// Glowing orbs
-function GlowOrb({ position, color }) {
-  const meshRef = useRef();
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.scale.setScalar(1 + Math.sin(state.clock.elapsedTime * 2) * 0.1);
-    }
-  });
-
-  return (
-    <Sphere ref={meshRef} position={position} args={[0.3, 32, 32]}>
-      <MeshDistortMaterial
-        color={color}
-        emissive={color}
-        emissiveIntensity={0.5}
-        distort={0.4}
-        speed={3}
-        transparent
-        opacity={0.8}
-      />
-    </Sphere>
-  );
-}
-
-// Rotating ring
-function Ring({ position }) {
   const ringRef = useRef();
-  
-  useFrame((state) => {
-    if (ringRef.current) {
-      ringRef.current.rotation.x = state.clock.elapsedTime * 0.5;
-      ringRef.current.rotation.z = state.clock.elapsedTime * 0.3;
-    }
+  const camera = useThree(s => s.camera);
+
+  useLayoutEffect(() => { camera.lookAt(0, 0.4, 0); }, [camera]);
+
+  useFrame(state => {
+    const t = state.clock.elapsedTime;
+    if (groupRef.current) groupRef.current.rotation.y = t * 0.12;
+    if (ringRef.current) ringRef.current.rotation.z = t * 0.2;
   });
 
   return (
-    <mesh ref={ringRef} position={position}>
-      <torusGeometry args={[2, 0.05, 16, 100]} />
-      <meshStandardMaterial color="#f59e0b" emissive="#f59e0b" emissiveIntensity={0.5} />
-    </mesh>
+    <group position={[0, -2.4, -3]}>
+      <group ref={groupRef}>
+        <TowerCity size={isMobile ? 9 : 13} spacing={isMobile ? 1.05 : 0.95} />
+        <gridHelper args={[16, 32, BLUE, '#1d4ed8']} position={[0, 0.01, 0]} />
+      </group>
+      <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
+        <torusGeometry args={[7.2, 0.035, 12, 120]} />
+        <meshBasicMaterial color={GOLD} transparent opacity={0.9} />
+      </mesh>
+      <GoldDust count={isMobile ? 120 : 300} />
+    </group>
   );
 }
 
@@ -134,7 +147,7 @@ export default function Scene3D() {
   return (
     <div ref={wrapRef} style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}>
       <Canvas
-        camera={{ position: [0, 2, 8], fov: 60 }}
+        camera={{ position: [0, 3.2, 9.5], fov: 55 }}
         dpr={isMobile ? 1 : [1, 1.5]}
         gl={{ antialias: !isMobile, powerPreference: 'high-performance' }}
         // behind the intro: 'demand' draws one frame (so shaders are ready), then waits
@@ -144,33 +157,12 @@ export default function Scene3D() {
         {/* phones: draw at 30 fps so scrolling stays smooth */}
         {/* behind the intro / during the fly-in: just 2 frames a second, so a fresh picture is ready */}
         <FpsCap fps={covered ? 2 : 30} active={covered || (visible && isMobile)} />
-        {/* Lighting */}
-        <ambientLight intensity={0.4} />
-        <pointLight position={[5, 5, 5]} intensity={1.5} color="#f59e0b" />
-        <pointLight position={[-5, 3, -5]} intensity={1} color="#2563eb" />
-        <pointLight position={[0, -3, 0]} intensity={0.5} color="#3b82f6" />
-        
-        {/* Stars background */}
-        <Stars radius={100} depth={50} count={isMobile ? 800 : 3000} factor={4} saturation={0} fade speed={1} />
-        
-        {/* Main 3D House */}
-        <House3D position={[0, 0, 0]} scale={1.2} />
-        
-        {/* Side houses */}
-        <House3D position={[-5, -1, -3]} scale={0.6} />
-        <House3D position={[5, -1, -3]} scale={0.6} />
-        
-        {/* Land plots */}
-        <LandPlot position={[-3, -2, 2]} />
-        <LandPlot position={[3, -2, 2]} />
-        
-        {/* Glowing orbs */}
-        <GlowOrb position={[-4, 2, -1]} color="#f59e0b" />
-        <GlowOrb position={[4, 2, -1]} color="#2563eb" />
-        <GlowOrb position={[0, 3, -4]} color="#3b82f6" />
-        
-        {/* Decorative rings */}
-        <Ring position={[0, 0, 0]} />
+        <ambientLight intensity={1.1} />
+        <pointLight position={[0, 6, 4]} intensity={45} color="#ffffff" />
+        <pointLight position={[-6, 3, -4]} intensity={40} color="#fde68a" />
+        <pointLight position={[6, 2, 2]} intensity={12} color={BLUE} />
+        <Stars radius={90} depth={40} count={isMobile ? 500 : 1800} factor={3.5} saturation={0} fade speed={0.6} />
+        <CityScene isMobile={isMobile} />
       </Canvas>
     </div>
   );
