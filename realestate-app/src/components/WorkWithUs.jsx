@@ -7,7 +7,7 @@ import { CONTACT_PHONE, COMPANY_NAME, telLink, whatsappChat } from '../utils/com
 
 const CARDS = [
   {
-    key: 'sell', icon: <Tag size={26} />, color: '#f59e0b', grad: 'linear-gradient(135deg,#f59e0b,#ef4444)',
+    key: 'sell', icon: <Tag size={26} />, color: '#f59e0b', grad: 'linear-gradient(135deg,#3b82f6,#2563eb)',
     title: 'Want to SELL a property?',
     text: 'Land, house, apartment, shop, office or building. Contact us and we handle everything: site visit, best price, genuine buyers and paperwork.',
     cta: 'Sell with us', to: '/contact?type=sell',
@@ -33,11 +33,11 @@ export default function WorkWithUs() {
   const only = currentUser ? (userRole === 'seller' ? 'sell' : userRole === 'buyer' ? 'buy' : null) : null;
   const cards = only ? CARDS.filter(c => c.key === only) : CARDS;
   return (
-    <section style={{ padding: 'clamp(40px,8vw,70px) var(--pad-x) 20px', background: '#0a0a0a' }}>
+    <section style={{ padding: 'clamp(40px,8vw,70px) var(--pad-x) 20px', background: '#0b1226' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
         <h2 style={{ textAlign: 'center', fontSize: 'clamp(1.6rem,6vw,2.2rem)', fontWeight: 800, color: 'white', marginBottom: 10 }}>
           We sell. We buy.{' '}
-          <span style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>You just contact us.</span>
+          <span style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>You just contact us.</span>
         </h2>
         <p style={{ textAlign: 'center', color: '#9ca3af', marginBottom: 40, fontSize: '1.02rem' }}>
           No need to search for buyers or sellers yourself. {COMPANY_NAME} takes care of the full deal.

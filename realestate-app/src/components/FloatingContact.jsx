@@ -11,7 +11,7 @@ export default function FloatingContact() {
     <div style={{ position: 'fixed', right: 14, bottom: 14, zIndex: 900, display: 'flex', flexDirection: 'column', gap: 12 }}>
       <a href={telLink()} title={`Call ${CONTACT_PHONE}`} aria-label={`Call ${CONTACT_PHONE}`}
         onMouseEnter={grow} onMouseLeave={shrink}
-        style={{ ...base, background: 'linear-gradient(135deg,#f59e0b,#ef4444)' }}>
+        style={{ ...base, background: 'linear-gradient(135deg,#3b82f6,#2563eb)' }}>
         <Phone size={24} />
       </a>
       <a href={whatsappChat(`Hello ${COMPANY_NAME}! I want to enquire about a property.`)} target="_blank" rel="noopener noreferrer"

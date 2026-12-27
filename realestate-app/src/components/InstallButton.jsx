@@ -30,7 +30,7 @@ async function copyLink() {
 function Step({ n, children }) {
   return (
     <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 14 }}>
-      <span style={{ width: 26, height: 26, borderRadius: '50%', background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: '#fff', fontWeight: 800, fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
+      <span style={{ width: 26, height: 26, borderRadius: '50%', background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: '#fff', fontWeight: 800, fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{n}</span>
       <div style={{ color: '#e5e7eb', fontSize: '0.92rem', lineHeight: 1.55, paddingTop: 2 }}>{children}</div>
     </div>
   );
@@ -68,7 +68,7 @@ function InstallGuide({ mode, onClose }) {
             </p>
             {android ? (
               <>
-                <a href={openInChromeUrl()} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: '#fff', textDecoration: 'none', padding: '12px', borderRadius: 12, fontWeight: 700, marginBottom: 12 }}>
+                <a href={openInChromeUrl()} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: '#fff', textDecoration: 'none', padding: '12px', borderRadius: 12, fontWeight: 700, marginBottom: 12 }}>
                   <ExternalLink size={18} /> Open in Chrome
                 </a>
                 <Step n={1}>Or tap <span style={chip}><MoreHorizontal size={14} /></span> (top right) and choose <strong style={{ color: '#fff' }}>Open in Chrome / Open in browser</strong>.</Step>
@@ -113,13 +113,13 @@ export default function InstallButton({ variant = 'navbar' }) {   // 'navbar' | 
     const sub = mode === 'inapp' ? 'Open in your browser to install the app' : isIOS() ? 'Add it to your home screen in 3 taps' : 'Add to your home screen for quick access';
     return (
       <>
-        <div style={{ position: 'fixed', bottom: 80, left: 16, right: 16, zIndex: 800, background: '#1a1a1a', border: '1px solid rgba(245,158,11,0.5)', borderRadius: 16, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 12px 32px rgba(0,0,0,0.6)', fontFamily: 'Poppins' }}>
+        <div style={{ position: 'fixed', bottom: 80, left: 16, right: 16, zIndex: 800, background: '#121c3a', border: '1px solid rgba(245,158,11,0.5)', borderRadius: 16, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 12px 32px rgba(0,0,0,0.6)', fontFamily: 'Poppins' }}>
           <img src="/logo.svg" alt="logo" style={{ width: 40, height: 40, flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ color: 'white', fontWeight: 700, fontSize: '0.92rem' }}>Install Balaji Properties & Lands</div>
             <div style={{ color: '#9ca3af', fontSize: '0.78rem' }}>{sub}</div>
           </div>
-          <button onClick={install} style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', border: 'none', color: 'white', borderRadius: 50, padding: '8px 16px', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', flexShrink: 0, whiteSpace: 'nowrap' }}>{mode === 'inapp' ? 'How?' : 'Install'}</button>
+          <button onClick={install} style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', border: 'none', color: 'white', borderRadius: 50, padding: '8px 16px', fontFamily: 'Poppins', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer', flexShrink: 0, whiteSpace: 'nowrap' }}>{mode === 'inapp' ? 'How?' : 'Install'}</button>
           <button onClick={() => { setDismissed(true); sessionStorage.setItem('pwa_banner_dismissed','1'); }} title="Dismiss" style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer', padding: 4, display: 'flex', flexShrink: 0 }}><X size={18} /></button>
         </div>
         {guideModal}

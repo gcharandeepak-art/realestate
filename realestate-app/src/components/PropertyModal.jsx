@@ -97,7 +97,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
           {sold && (
             <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%) rotate(-10deg)', border:'3px solid #fff', color:'#fff', background:'rgba(124,58,237,0.88)', padding:'8px 34px', borderRadius:12, fontWeight:900, fontSize:'2rem', letterSpacing:5, pointerEvents:'none', zIndex:2 }}>SOLD</div>
           )}
-          <div style={{ position:'absolute', bottom:18, left:22, background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'5px 16px', borderRadius:50, fontSize:'0.82rem', fontWeight:700 }}>{typeLabel(property.landType)}</div>
+          <div style={{ position:'absolute', bottom:18, left:22, background:'linear-gradient(135deg,#3b82f6,#2563eb)', color:'white', padding:'5px 16px', borderRadius:50, fontSize:'0.82rem', fontWeight:700 }}>{typeLabel(property.landType)}</div>
           {hasGps && <div style={{ position:'absolute', bottom:18, right:22, background:'rgba(34,197,94,0.9)', color:'white', padding:'5px 14px', borderRadius:50, fontSize:'0.8rem', fontWeight:700, display:'flex', alignItems:'center', gap:5 }}><Navigation size={12}/> {tp.gpsVerified}</div>}
         </div>
 
@@ -194,7 +194,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
               )}
               {showMap && mapSrc && (
                 <div style={{ marginTop:14, borderRadius:12, overflow:'hidden', border:'2px solid rgba(34,197,94,0.3)', position:'relative' }}>
-                  {!mapLoaded && <div style={{ position:'absolute', inset:0, background:'rgba(10,10,10,0.8)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2, flexDirection:'column', gap:8, minHeight:240 }}><Loader size={26} color="#22c55e" style={{ animation:'spin 1s linear infinite' }}/><span style={{ color:'#9ca3af', fontSize:'0.82rem' }}>Loading map...</span></div>}
+                  {!mapLoaded && <div style={{ position:'absolute', inset:0, background:'rgba(11,18,38,0.8)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2, flexDirection:'column', gap:8, minHeight:240 }}><Loader size={26} color="#22c55e" style={{ animation:'spin 1s linear infinite' }}/><span style={{ color:'#9ca3af', fontSize:'0.82rem' }}>Loading map...</span></div>}
                   <iframe title="Property Location Map" src={mapSrc} width="100%" height="260" style={{ border:'none', display:'block' }} onLoad={() => setMapLoaded(true)} />
                 </div>
               )}
@@ -261,7 +261,7 @@ export default function PropertyModal({ property, onClose, saved = false, onTogg
 
           {/* Buttons */}
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(150px,100%),1fr))', gap:12 }}>
-            <a href={telLink()} style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', textDecoration:'none', padding:'14px', borderRadius:12, fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>
+            <a href={telLink()} style={{ background:'linear-gradient(135deg,#3b82f6,#2563eb)', color:'white', textDecoration:'none', padding:'14px', borderRadius:12, fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>
               <Phone size={17}/> Call {CONTACT_PHONE}
             </a>
             <button onClick={handleWhatsApp} style={{ background:'linear-gradient(135deg,#25d366,#128c7e)', color:'white', border:'none', padding:'14px', borderRadius:12, cursor:'pointer', fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>

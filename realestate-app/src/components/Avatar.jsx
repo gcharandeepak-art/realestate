@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Shows the user's photo if they have one, otherwise their initials.
-export default function Avatar({ user, size = 36, gradient = '#f59e0b,#ef4444', border, style }) {
+export default function Avatar({ user, size = 36, gradient = '#3b82f6,#2563eb', border, style }) {
   const initials = user?.name
     ? user.name.trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
     : '?';

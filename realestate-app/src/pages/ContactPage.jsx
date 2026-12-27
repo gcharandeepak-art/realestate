@@ -118,13 +118,13 @@ export default function ContactPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0a0a', paddingTop: 100, paddingBottom: 70 }}>
+    <div style={{ minHeight: '100vh', background: '#0b1226', paddingTop: 100, paddingBottom: 70 }}>
       <div style={{ maxWidth: 1050, margin: '0 auto', padding: '0 24px' }}>
 
         <div style={{ textAlign: 'center', marginBottom: 36 }}>
           <h1 style={{ fontSize: 'clamp(1.9rem,5vw,2.8rem)', fontWeight: 800, color: 'white', marginBottom: 10 }}>
             Sell or Buy with{' '}
-            <span style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{COMPANY_NAME}</span>
+            <span style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{COMPANY_NAME}</span>
           </h1>
           <p style={{ color: '#9ca3af', fontSize: '1.02rem', maxWidth: 660, margin: '0 auto', lineHeight: 1.7 }}>
             Send us a request. Once our team approves it, you can add your property to sell, or get exact locations and directions to buy. We handle the deal from start to finish.
@@ -133,7 +133,7 @@ export default function ContactPage() {
 
         {/* Direct contact */}
         <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 40 }}>
-          <a href={telLink()} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '13px 22px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#f59e0b,#ef4444)', boxShadow: '0 10px 28px rgba(245,158,11,0.35)' }}>
+          <a href={telLink()} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '13px 22px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#3b82f6,#2563eb)', boxShadow: '0 10px 28px rgba(245,158,11,0.35)' }}>
             <Phone size={18} /> Call {CONTACT_PHONE}
           </a>
           <a href={whatsappChat(`Hello ${COMPANY_NAME}! I want to enquire about a property.`)} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '13px 22px', borderRadius: 50, textDecoration: 'none', color: 'white', fontWeight: 700, background: 'linear-gradient(135deg,#25d366,#128c7e)', boxShadow: '0 10px 28px rgba(37,211,102,0.3)' }}>
@@ -170,7 +170,7 @@ export default function ContactPage() {
                 </p>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
                   {intent === 'sell'
-                    ? <><Link to="/add-listing" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '12px 26px', borderRadius: 50, fontWeight: 700 }}>Add your property</Link>
+                    ? <><Link to="/add-listing" style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: 'white', textDecoration: 'none', padding: '12px 26px', borderRadius: 50, fontWeight: 700 }}>Add your property</Link>
                         <Link to="/my-listings" style={{ color: '#f59e0b', border: '1px solid #f59e0b', textDecoration: 'none', padding: '11px 22px', borderRadius: 50, fontWeight: 700 }}>My listings</Link></>
                     : <Link to="/listings" style={{ background: 'linear-gradient(135deg,#3b82f6,#8b5cf6)', color: 'white', textDecoration: 'none', padding: '12px 26px', borderRadius: 50, fontWeight: 700 }}>Browse properties</Link>}
                 </div>
@@ -198,7 +198,7 @@ export default function ContactPage() {
             <div style={{ marginBottom: 14 }}>
               <label style={lbl}><Home size={14} /> Property type</label>
               <select name="propertyType" value={form.propertyType} onChange={set} style={inp}>
-                {PROPERTY_TYPES.map(t => <option key={t.value} value={t.value} style={{ background: '#1a1a1a' }}>{t.label}</option>)}
+                {PROPERTY_TYPES.map(t => <option key={t.value} value={t.value} style={{ background: '#121c3a' }}>{t.label}</option>)}
               </select>
             </div>
 

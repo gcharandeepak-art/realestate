@@ -74,13 +74,13 @@ export default function ListingsPage() {
   const inp = { background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:12, color:'white', fontFamily:'Poppins', fontSize:'0.9rem', cursor:'pointer', outline:'none' };
 
   return (
-    <div style={{ minHeight:'100vh', background:'#0a0a0a', paddingTop:90, paddingBottom:60 }}>
+    <div style={{ minHeight:'100vh', background:'#0b1226', paddingTop:90, paddingBottom:60 }}>
 
       {/* Header */}
       <div style={{ padding:'0 var(--pad-x)', marginBottom:40 }}>
         <h1 style={{ fontSize:'clamp(1.8rem,7vw,2.5rem)', fontWeight:800, color:'white', marginBottom:8 }}>
           {tl.heading}{' '}
-          <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{tl.headingHL}</span>
+          <span style={{ background:'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{tl.headingHL}</span>
         </h1>
         <p style={{ color:'#9ca3af', fontSize:'1rem' }}>{filtered.length} {tl.found}</p>
       </div>
@@ -96,15 +96,15 @@ export default function ListingsPage() {
           <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
             {LAND_TYPES.map(type => (
               <button key={type} onClick={() => setLandType(type)}
-                style={{ padding:'8px 18px', borderRadius:50, fontFamily:'Poppins', fontWeight:600, fontSize:'0.85rem', cursor:'pointer', transition:'all 0.2s', background: landType===type ? 'linear-gradient(135deg,#f59e0b,#ef4444)' : 'rgba(255,255,255,0.05)', color: landType===type ? 'white' : '#9ca3af', border: landType===type ? 'none' : '1px solid rgba(255,255,255,0.1)' }}>
+                style={{ padding:'8px 18px', borderRadius:50, fontFamily:'Poppins', fontWeight:600, fontSize:'0.85rem', cursor:'pointer', transition:'all 0.2s', background: landType===type ? 'linear-gradient(135deg,#3b82f6,#2563eb)' : 'rgba(255,255,255,0.05)', color: landType===type ? 'white' : '#9ca3af', border: landType===type ? 'none' : '1px solid rgba(255,255,255,0.1)' }}>
                 {type === 'All' ? 'All' : typeLabel(type)}
               </button>
             ))}
           </div>
           <select value={sortBy} onChange={e => setSortBy(e.target.value)} style={{ ...inp, padding:'11px 16px' }}>
-            <option value="newest"     style={{ background:'#1a1a1a' }}>{tl.newest}</option>
-            <option value="price-low"  style={{ background:'#1a1a1a' }}>{tl.priceLow}</option>
-            <option value="price-high" style={{ background:'#1a1a1a' }}>{tl.priceHigh}</option>
+            <option value="newest"     style={{ background:'#121c3a' }}>{tl.newest}</option>
+            <option value="price-low"  style={{ background:'#121c3a' }}>{tl.priceLow}</option>
+            <option value="price-high" style={{ background:'#121c3a' }}>{tl.priceHigh}</option>
           </select>
         </div>
         <div style={{ maxWidth:1200, margin:'16px auto 0', display:'flex', gap:12, flexWrap:'wrap', alignItems:'center' }}>

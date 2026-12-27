@@ -75,7 +75,7 @@ function ArtLocation() {
       <g className="fa-bob">
         <g transform="translate(164 68) scale(1.5) translate(-12 -32)">
           <path d="M12 0C5.4 0 0 5.2 0 11.6 0 20 12 32 12 32s12-12 12-20.4C24 5.2 18.6 0 12 0z" fill="url(#flG)" />
-          <circle cx="12" cy="11.5" r="4.6" fill="#0a0a0a" />
+          <circle cx="12" cy="11.5" r="4.6" fill="#0b1226" />
         </g>
       </g>
     </svg>
@@ -102,7 +102,7 @@ function ArtPrice() {
       <g className="fa-sway">
         <line x1="150" y1="0" x2="150" y2="32" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
         <path d="M118 32 h64 a10 10 0 0 1 10 10 v70 a10 10 0 0 1 -10 10 h-64 a10 10 0 0 1 -10 -10 v-70 a10 10 0 0 1 10 -10z" fill="url(#fpG)" />
-        <circle cx="150" cy="46" r="5" fill="#0a0a0a" />
+        <circle cx="150" cy="46" r="5" fill="#0b1226" />
         <text x="150" y="104" textAnchor="middle" fontSize="48" fontWeight="800" fill="#fff" fontFamily="Poppins, sans-serif">₹</text>
         <rect x="128" y="118" width="44" height="5" rx="2.5" fill="rgba(255,255,255,.55)" />
       </g>
@@ -234,7 +234,7 @@ export default function FeatureCard({ index, title, desc, icon }) {
         .feat-icon {
           width: 50px; height: 50px; border-radius: 15px; margin-top: -26px; position: relative;
           display: flex; align-items: center; justify-content: center; color: #fff;
-          background: linear-gradient(135deg,#f59e0b,#ef4444); border: 3px solid #111;
+          background: linear-gradient(135deg,#3b82f6,#2563eb); border: 3px solid #111;
           box-shadow: 0 8px 20px rgba(245,158,11,.35);
         }
         .feat-icon svg { width: 22px; height: 22px; }

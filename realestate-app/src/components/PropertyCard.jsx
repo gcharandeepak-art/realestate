@@ -26,7 +26,7 @@ export default function PropertyCard({ property, onViewDetails, saved = false, o
           style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.4s ease', transform: hovered ? 'scale(1.08)' : 'scale(1)', filter: sold ? 'grayscale(0.85) brightness(0.7)' : 'none' }}
           onError={e => { e.target.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80'; }}
         />
-        <div style={{ position:'absolute', top:15, left:15, background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'5px 14px', borderRadius:50, fontSize:'0.78rem', fontWeight:700, letterSpacing:1 }}>
+        <div style={{ position:'absolute', top:15, left:15, background:'linear-gradient(135deg,#3b82f6,#2563eb)', color:'white', padding:'5px 14px', borderRadius:50, fontSize:'0.78rem', fontWeight:700, letterSpacing:1 }}>
           {typeLabel(property.landType).toUpperCase()}
         </div>
         {sold && (
@@ -86,7 +86,7 @@ export default function PropertyCard({ property, onViewDetails, saved = false, o
           </div>
         )}
         <div style={{ borderTop:'1px solid rgba(255,255,255,0.1)', paddingTop:14, display:'flex', alignItems:'center', gap:10 }}>
-          <div style={{ width:36, height:36, borderRadius:'50%', background:'linear-gradient(135deg,#f59e0b,#ef4444)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+          <div style={{ width:36, height:36, borderRadius:'50%', background:'linear-gradient(135deg,#3b82f6,#2563eb)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
             <Home size={17} color="white" />
           </div>
           <div style={{ minWidth:0 }}>

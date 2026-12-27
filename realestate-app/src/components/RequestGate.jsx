@@ -28,13 +28,13 @@ const COPY = {
 export default function RequestGate({ status = 'none', onRefresh }) {
   const c = COPY[status] || COPY.none;
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '100px 20px 40px' }}>
+    <div style={{ minHeight: '100vh', background: '#0b1226', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '100px 20px 40px' }}>
       <div style={{ maxWidth: 480, textAlign: 'center', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 24, padding: '36px 30px' }}>
         <div style={{ marginBottom: 14 }}>{c.icon}</div>
         <h2 style={{ color: 'white', fontWeight: 800, marginBottom: 10 }}>{c.title}</h2>
         <p style={{ color: '#9ca3af', lineHeight: 1.7, marginBottom: 22 }}>{c.text}</p>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link to="/contact?type=sell" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: '12px 24px', borderRadius: 50, fontWeight: 700 }}>{c.cta}</Link>
+          <Link to="/contact?type=sell" style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: 'white', textDecoration: 'none', padding: '12px 24px', borderRadius: 50, fontWeight: 700 }}>{c.cta}</Link>
           <a href={telLink()} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#f59e0b', border: '1px solid #f59e0b', textDecoration: 'none', padding: '11px 18px', borderRadius: 50, fontWeight: 700 }}><Phone size={15} /> {CONTACT_PHONE}</a>
           <a href={whatsappChat(`Hello ${COMPANY_NAME}! Please approve my sell request.`)} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#25d366', border: '1px solid #25d366', textDecoration: 'none', padding: '11px 18px', borderRadius: 50, fontWeight: 700 }}><MessageCircle size={15} /> WhatsApp</a>
         </div>

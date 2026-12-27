@@ -57,7 +57,7 @@ export default function Navbar() {
   // a seller account only sells, a buyer account only buys
   const contactLabel = !currentUser ? 'Sell / Buy with us' : isSeller ? 'Sell with us' : 'Buy with us';
   const roleColor  = isSeller ? '#f59e0b' : '#3b82f6';
-  const roleGrad   = isSeller ? '#f59e0b,#ef4444' : '#3b82f6,#8b5cf6';
+  const roleGrad   = isSeller ? '#3b82f6,#2563eb' : '#3b82f6,#8b5cf6';
   const firstName  = currentUser?.name?.trim().split(' ')[0] || '';
   const initials   = currentUser?.name
     ? currentUser.name.trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()
@@ -68,7 +68,7 @@ export default function Navbar() {
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
       padding: isMobile ? '9px 12px' : '13px 36px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      background: scrolled ? 'rgba(10,10,10,0.96)' : 'transparent',
+      background: scrolled ? 'rgba(11,18,38,0.96)' : 'transparent',
       borderBottom: scrolled ? '1px solid rgba(245,158,11,0.18)' : '1px solid transparent',
       transition: 'background-color 0.3s ease, border-color 0.3s ease',
     }}>
@@ -130,7 +130,7 @@ export default function Navbar() {
           {langOpen && (
             <>
               <div style={{ position: 'fixed', inset: 0, zIndex: 998 }} onClick={() => setLangOpen(false)} />
-              <div style={{ position: isMobile ? 'fixed' : 'absolute', top: isMobile ? 58 : 'calc(100% + 10px)', right: isMobile ? 12 : 0, background: '#161616', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 14, overflow: 'hidden', zIndex: 999, boxShadow: '0 20px 50px rgba(0,0,0,0.6)', minWidth: 170, padding: '6px 0' }}>
+              <div style={{ position: isMobile ? 'fixed' : 'absolute', top: isMobile ? 58 : 'calc(100% + 10px)', right: isMobile ? 12 : 0, background: '#0f1830', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 14, overflow: 'hidden', zIndex: 999, boxShadow: '0 20px 50px rgba(0,0,0,0.6)', minWidth: 170, padding: '6px 0' }}>
                 {LANG_OPTIONS.map(opt => {
                   const active = opt.code === lang;
                   return (
@@ -173,7 +173,7 @@ export default function Navbar() {
             {profileOpen && (
               <>
                 <div style={{ position: 'fixed', inset: 0, zIndex: 998 }} onClick={() => setProfileOpen(false)} />
-                <div style={{ position: isMobile ? 'fixed' : 'absolute', top: isMobile ? 58 : 'calc(100% + 10px)', right: isMobile ? 12 : 0, left: isMobile ? 12 : 'auto', width: isMobile ? 'auto' : 290, maxWidth: isMobile ? 360 : 'none', maxHeight: isMobile ? 'calc(100vh - 74px)' : 'none', overflowY: isMobile ? 'auto' : 'visible', marginLeft: isMobile ? 'auto' : 0, background: '#161616', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 18, overflow: 'hidden', zIndex: 999, boxShadow: '0 20px 50px rgba(0,0,0,0.6)' }}>
+                <div style={{ position: isMobile ? 'fixed' : 'absolute', top: isMobile ? 58 : 'calc(100% + 10px)', right: isMobile ? 12 : 0, left: isMobile ? 12 : 'auto', width: isMobile ? 'auto' : 290, maxWidth: isMobile ? 360 : 'none', maxHeight: isMobile ? 'calc(100vh - 74px)' : 'none', overflowY: isMobile ? 'auto' : 'visible', marginLeft: isMobile ? 'auto' : 0, background: '#0f1830', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 18, overflow: 'hidden', zIndex: 999, boxShadow: '0 20px 50px rgba(0,0,0,0.6)' }}>
 
                   {/* Header */}
                   <div style={{ padding: '20px 20px 16px', display: 'flex', alignItems: 'center', gap: 14, borderBottom: '1px solid rgba(255,255,255,0.08)', background: `linear-gradient(135deg, ${roleColor}14, transparent)` }}>
@@ -182,7 +182,7 @@ export default function Navbar() {
                       <button type="button" onClick={() => fileRef.current?.click()} title={t.nav.changePhoto}
                         style={{ position: 'relative', background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'block' }}>
                         <Avatar user={currentUser} size={56} gradient={roleGrad} border={`2px solid ${roleColor}`} />
-                        <span style={{ position: 'absolute', right: -3, bottom: -3, width: 22, height: 22, borderRadius: '50%', background: roleColor, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #161616' }}>
+                        <span style={{ position: 'absolute', right: -3, bottom: -3, width: 22, height: 22, borderRadius: '50%', background: roleColor, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #0f1830' }}>
                           <Camera size={11} />
                         </span>
                       </button>
@@ -257,7 +257,7 @@ export default function Navbar() {
             )}
           </div>
         ) : (
-          <Link to="/login" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', padding: isMobile ? '8px 14px' : '9px 22px', borderRadius: 50, fontWeight: 600, fontSize: isMobile ? '0.82rem' : '0.9rem', whiteSpace: 'nowrap' }}>
+          <Link to="/login" style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: 'white', textDecoration: 'none', padding: isMobile ? '8px 14px' : '9px 22px', borderRadius: 50, fontWeight: 600, fontSize: isMobile ? '0.82rem' : '0.9rem', whiteSpace: 'nowrap' }}>
             {isMobile ? 'Login' : t.nav.loginRegister}
           </Link>
         )}
@@ -292,7 +292,7 @@ export default function Navbar() {
               </Link>
             )}
             {!currentUser && (
-              <Link to="/login" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 14px', borderRadius: 12, background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem' }}>
+              <Link to="/login" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 14px', borderRadius: 12, background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: 'white', textDecoration: 'none', fontWeight: 700, fontSize: '0.95rem' }}>
                 <LogIn size={17} /> {t.nav.loginRegister}
               </Link>
             )}

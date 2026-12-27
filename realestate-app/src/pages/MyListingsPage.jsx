@@ -50,12 +50,12 @@ export default function MyListingsPage() {
 
   if (userRole !== 'seller') {
     return (
-      <div style={{ minHeight:'100vh', background:'#0a0a0a', display:'flex', alignItems:'center', justifyContent:'center', paddingTop:80 }}>
+      <div style={{ minHeight:'100vh', background:'#0b1226', display:'flex', alignItems:'center', justifyContent:'center', paddingTop:80 }}>
         <div style={{ textAlign:'center' }}>
           <div style={{ fontSize:'4rem', marginBottom:16 }}>🚫</div>
           <h2 style={{ color:'white', marginBottom:8 }}>{tl.onlySellers}</h2>
           <p style={{ color:'#9ca3af', marginBottom:20 }}>{tl.onlySellersSub}</p>
-          <Link to="/listings" style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', textDecoration:'none', padding:'12px 28px', borderRadius:50, fontWeight:700 }}>{tl.browse}</Link>
+          <Link to="/listings" style={{ background:'linear-gradient(135deg,#3b82f6,#2563eb)', color:'white', textDecoration:'none', padding:'12px 28px', borderRadius:50, fontWeight:700 }}>{tl.browse}</Link>
         </div>
       </div>
     );
@@ -64,7 +64,7 @@ export default function MyListingsPage() {
   const initials = currentUser?.name?.trim().split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
 
   return (
-    <div style={{ minHeight:'100vh', background:'#0a0a0a', paddingTop:100, paddingBottom:60 }}>
+    <div style={{ minHeight:'100vh', background:'#0b1226', paddingTop:100, paddingBottom:60 }}>
       <div style={{ maxWidth:1100, margin:'0 auto', padding:'0 24px' }}>
 
         {/* Header */}
@@ -72,7 +72,7 @@ export default function MyListingsPage() {
           <div>
             <h1 style={{ fontSize:'clamp(1.6rem,6vw,2.2rem)', fontWeight:800, color:'white', marginBottom:6 }}>
               {tl.heading}{' '}
-              <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{tl.headingHL}</span>
+              <span style={{ background:'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{tl.headingHL}</span>
             </h1>
             <p style={{ color:'#9ca3af' }}>{tl.subtitle}</p>
           </div>
@@ -86,7 +86,7 @@ export default function MyListingsPage() {
             <h3 style={{ color:'white', fontWeight:700, fontSize:'1.2rem', marginBottom:4 }}>{currentUser?.name}</h3>
             <p style={{ color:'#9ca3af', fontSize:'0.9rem' }}>{currentUser?.email}</p>
             <p style={{ color:'#9ca3af', fontSize:'0.85rem' }}>📞 {currentUser?.phone}</p>
-            <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'3px 12px', borderRadius:50, fontSize:'0.78rem', fontWeight:700, marginTop:6, display:'inline-block' }}>{tl.verified}</span>
+            <span style={{ background:'linear-gradient(135deg,#3b82f6,#2563eb)', color:'white', padding:'3px 12px', borderRadius:50, fontSize:'0.78rem', fontWeight:700, marginTop:6, display:'inline-block' }}>{tl.verified}</span>
           </div>
           <div style={{ marginLeft:'auto', textAlign:'right' }}>
             <div style={{ color:'#f59e0b', fontSize:'2rem', fontWeight:800 }}>{listings.filter(isLive).length}</div>
@@ -160,12 +160,12 @@ export default function MyListingsPage() {
                     style={{ width:'100%', height:'100%', objectFit:'cover' }}
                     onError={e => { e.target.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80'; }}/>
                   {(() => {
-                    const st = listing.status === 'pending' ? { t: '⏳ Waiting for admin approval', c: '#f59e0b', bg: 'rgba(10,10,10,0.85)' }
-                             : listing.status === 'rejected' ? { t: '✕ Not approved', c: '#ef4444', bg: 'rgba(10,10,10,0.85)' }
-                             : listing.status === 'sold' ? { t: '🎉 Sold', c: '#a78bfa', bg: 'rgba(10,10,10,0.85)' }
-                             : { t: '✓ Live', c: '#22c55e', bg: 'rgba(10,10,10,0.85)' };
+                    const st = listing.status === 'pending' ? { t: '⏳ Waiting for admin approval', c: '#f59e0b', bg: 'rgba(11,18,38,0.85)' }
+                             : listing.status === 'rejected' ? { t: '✕ Not approved', c: '#ef4444', bg: 'rgba(11,18,38,0.85)' }
+                             : listing.status === 'sold' ? { t: '🎉 Sold', c: '#a78bfa', bg: 'rgba(11,18,38,0.85)' }
+                             : { t: '✓ Live', c: '#22c55e', bg: 'rgba(11,18,38,0.85)' };
                     return <div style={{ position:'absolute', top:12, left:12, background:st.bg, border:`1px solid ${st.c}`, color:st.c, padding:'4px 12px', borderRadius:50, fontSize:'0.76rem', fontWeight:700 }}>{st.t}</div>;
-                  })()}                  <div style={{ position:'absolute', top:12, right:12, background:'linear-gradient(135deg,#f59e0b,#ef4444)', color:'white', padding:'4px 12px', borderRadius:50, fontSize:'0.78rem', fontWeight:700 }}>{typeLabel(listing.landType)}</div>
+                  })()}                  <div style={{ position:'absolute', top:12, right:12, background:'linear-gradient(135deg,#3b82f6,#2563eb)', color:'white', padding:'4px 12px', borderRadius:50, fontSize:'0.78rem', fontWeight:700 }}>{typeLabel(listing.landType)}</div>
                 </div>
                 <div style={{ padding:'18px' }}>
                   <h3 style={{ color:'white', fontWeight:700, fontSize:'1rem', marginBottom:6 }}>{listing.title}</h3>

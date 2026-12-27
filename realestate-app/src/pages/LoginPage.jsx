@@ -131,7 +131,7 @@ export default function LoginPage() {
   }
   // ─────────────────────────────────────────────────────────────────
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0a0a', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '76px 14px 24px', position: 'relative', overflow: 'hidden' }}>
+    <div style={{ minHeight: '100vh', background: '#0b1226', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '76px 14px 24px', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', width: 600, height: 600, background: 'radial-gradient(circle,rgba(245,158,11,0.07) 0%,transparent 70%)', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', pointerEvents: 'none' }} />
 
       <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 500 }}>
@@ -156,7 +156,7 @@ export default function LoginPage() {
             <>
               <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: 'white', marginBottom: 6 }}>
                 {tl.welcomeTo}{' '}
-                <span style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Balaji Properties &amp; Lands</span>
+                <span style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Balaji Properties &amp; Lands</span>
               </h1>
               <p style={{ color: '#9ca3af', marginBottom: 36, fontSize: '0.95rem' }}>{tl.subtitle}</p>
 

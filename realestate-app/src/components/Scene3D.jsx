@@ -26,7 +26,7 @@ function House3D({ position, scale = 1 }) {
         {/* Roof */}
         <mesh position={[0, 1.3, 0]} castShadow>
           <coneGeometry args={[1.6, 1.2, 4]} />
-          <meshStandardMaterial color="#ef4444" metalness={0.2} roughness={0.5} />
+          <meshStandardMaterial color="#2563eb" metalness={0.2} roughness={0.5} />
         </mesh>
         {/* Door */}
         <mesh position={[0, -0.3, 0.76]}>
@@ -147,7 +147,7 @@ export default function Scene3D() {
         {/* Lighting */}
         <ambientLight intensity={0.4} />
         <pointLight position={[5, 5, 5]} intensity={1.5} color="#f59e0b" />
-        <pointLight position={[-5, 3, -5]} intensity={1} color="#ef4444" />
+        <pointLight position={[-5, 3, -5]} intensity={1} color="#2563eb" />
         <pointLight position={[0, -3, 0]} intensity={0.5} color="#3b82f6" />
         
         {/* Stars background */}
@@ -166,7 +166,7 @@ export default function Scene3D() {
         
         {/* Glowing orbs */}
         <GlowOrb position={[-4, 2, -1]} color="#f59e0b" />
-        <GlowOrb position={[4, 2, -1]} color="#ef4444" />
+        <GlowOrb position={[4, 2, -1]} color="#2563eb" />
         <GlowOrb position={[0, 3, -4]} color="#3b82f6" />
         
         {/* Decorative rings */}

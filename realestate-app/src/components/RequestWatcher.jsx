@@ -37,12 +37,12 @@ export default function RequestWatcher() {
       if (ok) playApproved(); else playRejected();
       desktopNotify(title, text, onAction);
       toast.custom(t => (
-        <div style={{ width: 'min(380px, calc(100vw - 32px))', background: '#1a1a1a', color: '#fff', border: `1px solid ${ok ? 'rgba(34,197,94,0.6)' : 'rgba(239,68,68,0.5)'}`, borderRadius: 14, padding: '14px 16px', fontFamily: 'Poppins', boxShadow: '0 12px 30px rgba(0,0,0,0.5)', opacity: t.visible ? 1 : 0, transition: 'opacity .3s' }}>
+        <div style={{ width: 'min(380px, calc(100vw - 32px))', background: '#121c3a', color: '#fff', border: `1px solid ${ok ? 'rgba(34,197,94,0.6)' : 'rgba(239,68,68,0.5)'}`, borderRadius: 14, padding: '14px 16px', fontFamily: 'Poppins', boxShadow: '0 12px 30px rgba(0,0,0,0.5)', opacity: t.visible ? 1 : 0, transition: 'opacity .3s' }}>
           <div style={{ fontWeight: 800, marginBottom: 4 }}>{title}</div>
           <div style={{ color: '#d1d5db', fontSize: '0.86rem', lineHeight: 1.55, marginBottom: 10 }}>{text}</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {callUs
-              ? <a style={pill('linear-gradient(135deg,#f59e0b,#ef4444)')} href={telLink()}>Call us</a>
+              ? <a style={pill('linear-gradient(135deg,#3b82f6,#2563eb)')} href={telLink()}>Call us</a>
               : <button style={pill('linear-gradient(135deg,#22c55e,#16a34a)')} onClick={() => { onAction(); toast.dismiss(t.id); }}>{actionLabel}</button>}
             <button style={pill('rgba(255,255,255,0.12)')} onClick={() => toast.dismiss(t.id)}>Close</button>
           </div>
@@ -129,7 +129,7 @@ export default function RequestWatcher() {
   if (!uid || !hasPending || audioOk) return null;
   return (
     <button onClick={() => { unlockAudio(); playPing(); }}
-      style={{ position: 'fixed', left: 18, bottom: 18, zIndex: 900, display: 'flex', alignItems: 'center', gap: 8, background: '#1a1a1a', color: '#fff', border: '1px solid rgba(245,158,11,0.6)', borderRadius: 50, padding: '10px 18px', fontFamily: 'Poppins', fontWeight: 600, fontSize: '0.84rem', cursor: 'pointer', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
+      style={{ position: 'fixed', left: 18, bottom: 18, zIndex: 900, display: 'flex', alignItems: 'center', gap: 8, background: '#121c3a', color: '#fff', border: '1px solid rgba(245,158,11,0.6)', borderRadius: 50, padding: '10px 18px', fontFamily: 'Poppins', fontWeight: 600, fontSize: '0.84rem', cursor: 'pointer', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
       🔔 Tap to turn on notification sound
     </button>
   );

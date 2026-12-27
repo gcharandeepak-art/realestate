@@ -134,7 +134,7 @@ export default function SellBanner({ tl, userRole }) {
           transform: skewX(-20deg); animation: sbShine 3.2s ease-in-out 1.2s infinite;
         }
         .sb-btn:hover {
-          background: linear-gradient(135deg,#f59e0b,#ef4444); border-color: transparent; color: #fff;
+          background: linear-gradient(135deg,#3b82f6,#2563eb); border-color: transparent; color: #fff;
           box-shadow: 0 10px 30px rgba(245,158,11,0.45); transform: translateY(-2px) scale(1.03);
         }
 

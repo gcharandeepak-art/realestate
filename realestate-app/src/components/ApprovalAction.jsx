@@ -13,7 +13,7 @@ export default function ApprovalAction({ type, status, size = 'sm', addLabel = '
     display: 'inline-flex', alignItems: 'center', gap: lg ? 8 : 5,
     padding: lg ? '12px 24px' : '7px 16px', fontSize: lg ? '1rem' : '0.88rem',
   };
-  const gradient = { ...base, background: 'linear-gradient(135deg,#f59e0b,#ef4444)', color: 'white', ...(lg ? { boxShadow: '0 8px 20px rgba(245,158,11,0.3)' } : {}) };
+  const gradient = { ...base, background: 'linear-gradient(135deg,#3b82f6,#2563eb)', color: 'white', ...(lg ? { boxShadow: '0 8px 20px rgba(245,158,11,0.3)' } : {}) };
   const iconSize = lg ? 18 : 14;
 
   if (type === 'sell' && status === 'approved') {

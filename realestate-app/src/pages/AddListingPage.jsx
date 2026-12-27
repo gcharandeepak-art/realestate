@@ -140,12 +140,12 @@ export default function AddListingPage() {
   }
 
   if (isEdit && initLoading && userRole === 'seller') {
-    return <div style={{ minHeight:'100vh', background:'#0a0a0a', display:'flex', alignItems:'center', justifyContent:'center', color:'#9ca3af' }}>Loading listing...</div>;
+    return <div style={{ minHeight:'100vh', background:'#0b1226', display:'flex', alignItems:'center', justifyContent:'center', color:'#9ca3af' }}>Loading listing...</div>;
   }
 
   if (userRole !== 'seller') {
     return (
-      <div style={{ minHeight:'100vh', background:'#0a0a0a', display:'flex', alignItems:'center', justifyContent:'center', paddingTop:80 }}>
+      <div style={{ minHeight:'100vh', background:'#0b1226', display:'flex', alignItems:'center', justifyContent:'center', paddingTop:80 }}>
         <div style={{ textAlign:'center' }}>
           <div style={{ fontSize:'4rem', marginBottom:16 }}>🚫</div>
           <h2 style={{ color:'white', marginBottom:8 }}>{tl.onlySellers}</h2>
@@ -156,7 +156,7 @@ export default function AddListingPage() {
   }
 
   if (userRole === 'seller' && reqLoading) {
-    return <div style={{ minHeight:'100vh', background:'#0a0a0a', display:'flex', alignItems:'center', justifyContent:'center', color:'#9ca3af' }}>Checking your approval...</div>;
+    return <div style={{ minHeight:'100vh', background:'#0b1226', display:'flex', alignItems:'center', justifyContent:'center', color:'#9ca3af' }}>Checking your approval...</div>;
   }
 
   if (userRole === 'seller' && !canSell) {
@@ -168,12 +168,12 @@ export default function AddListingPage() {
   const mapSrc = gpsData ? `https://www.openstreetmap.org/export/embed.html?bbox=${gpsData.lng-0.003},${gpsData.lat-0.003},${gpsData.lng+0.003},${gpsData.lat+0.003}&layer=mapnik&marker=${gpsData.lat},${gpsData.lng}` : null;
 
   return (
-    <div style={{ minHeight:'100vh', background:'#0a0a0a', paddingTop:100, paddingBottom:60 }}>
+    <div style={{ minHeight:'100vh', background:'#0b1226', paddingTop:100, paddingBottom:60 }}>
       <div style={{ maxWidth:750, margin:'0 auto', padding:'0 24px' }}>
         <div style={{ marginBottom:36 }}>
           <h1 style={{ fontSize:'clamp(1.6rem,6vw,2.2rem)', fontWeight:800, color:'white', marginBottom:8 }}>
             {isEdit ? 'Edit your' : tl.heading}{' '}
-            <span style={{ background:'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{isEdit ? 'property' : tl.headingHL}</span>
+            <span style={{ background:'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{isEdit ? 'property' : tl.headingHL}</span>
           </h1>
           <p style={{ color:'#9ca3af' }}>{tl.subtitle}</p>
         </div>
@@ -191,7 +191,7 @@ export default function AddListingPage() {
                   <p style={{ color:'#9ca3af', fontSize:'0.85rem' }}>{tl.gpsInstr}</p>
                 </div>
                 <button type="button" onClick={handleGetGPS} disabled={gpsLoading}
-                  style={{ background: gpsData ? 'rgba(34,197,94,0.15)' : 'linear-gradient(135deg,#f59e0b,#ef4444)', border: gpsData ? '1px solid rgba(34,197,94,0.5)' : 'none', color: gpsData ? '#22c55e' : 'white', padding:'12px 22px', borderRadius:50, cursor: gpsLoading ? 'wait' : 'pointer', fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', gap:8, opacity: gpsLoading ? 0.7 : 1, flexShrink:0 }}>
+                  style={{ background: gpsData ? 'rgba(34,197,94,0.15)' : 'linear-gradient(135deg,#3b82f6,#2563eb)', border: gpsData ? '1px solid rgba(34,197,94,0.5)' : 'none', color: gpsData ? '#22c55e' : 'white', padding:'12px 22px', borderRadius:50, cursor: gpsLoading ? 'wait' : 'pointer', fontFamily:'Poppins', fontWeight:700, fontSize:'0.95rem', display:'flex', alignItems:'center', gap:8, opacity: gpsLoading ? 0.7 : 1, flexShrink:0 }}>
                   {gpsLoading ? <><Loader size={16} style={{ animation:'spin 1s linear infinite' }}/> {tl.gpsFetching}</> : gpsData ? <><RefreshCw size={16}/> {tl.gpsRecapture}</> : <><Navigation size={16}/> {tl.gpsCapture}</>}
                 </button>
               </div>
@@ -211,7 +211,7 @@ export default function AddListingPage() {
                     <span style={{ color:'#d1d5db', fontSize:'0.85rem', lineHeight:1.5 }}>{gpsData.address}</span>
                   </div>
                   <div style={{ borderRadius:14, overflow:'hidden', border:'2px solid rgba(34,197,94,0.3)', position:'relative' }}>
-                    {!mapLoaded && <div style={{ position:'absolute', inset:0, background:'rgba(10,10,10,0.8)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2, flexDirection:'column', gap:10 }}><Loader size={28} color="#f59e0b" style={{ animation:'spin 1s linear infinite' }}/><span style={{ color:'#9ca3af', fontSize:'0.85rem' }}>Loading map...</span></div>}
+                    {!mapLoaded && <div style={{ position:'absolute', inset:0, background:'rgba(11,18,38,0.8)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2, flexDirection:'column', gap:10 }}><Loader size={28} color="#f59e0b" style={{ animation:'spin 1s linear infinite' }}/><span style={{ color:'#9ca3af', fontSize:'0.85rem' }}>Loading map...</span></div>}
                     <iframe title="GPS Map Preview" src={mapSrc} width="100%" height="260" style={{ border:'none', display:'block' }} onLoad={() => setMapLoaded(true)} />
                   </div>
                   <a href={`https://www.google.com/maps?q=${gpsData.lat},${gpsData.lng}`} target="_blank" rel="noopener noreferrer" style={{ display:'inline-flex', alignItems:'center', gap:7, color:'#3b82f6', fontSize:'0.88rem', fontWeight:600, textDecoration:'none' }}>
@@ -259,17 +259,17 @@ export default function AddListingPage() {
             {/* Price + Area */}
             <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(180px,100%),1fr))', gap:16 }}>
               <div><label style={lbl}>{tl.price}</label><input name="price" value={form.price} onChange={handleChange} type="number" placeholder={tl.pricePH} style={inp} required onFocus={e => e.target.style.borderColor='#f59e0b'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.1)' }/></div>
-              <div><label style={lbl}>{tl.area}</label><div style={{ display:'flex', gap:8 }}><input name="area" value={form.area} onChange={handleChange} type="number" min="0" placeholder={tl.areaPH} style={{ ...inp, flex:1, minWidth:0 }} required onFocus={e => e.target.style.borderColor='#f59e0b'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.1)'}/><select name="areaUnit" value={form.areaUnit} onChange={handleChange} style={{ ...inp, width:92, padding:'14px 8px' }}>{AREA_UNITS.map(u => <option key={u} value={u} style={{ background:'#1a1a1a' }}>{u}</option>)}</select></div></div>
+              <div><label style={lbl}>{tl.area}</label><div style={{ display:'flex', gap:8 }}><input name="area" value={form.area} onChange={handleChange} type="number" min="0" placeholder={tl.areaPH} style={{ ...inp, flex:1, minWidth:0 }} required onFocus={e => e.target.style.borderColor='#f59e0b'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.1)'}/><select name="areaUnit" value={form.areaUnit} onChange={handleChange} style={{ ...inp, width:92, padding:'14px 8px' }}>{AREA_UNITS.map(u => <option key={u} value={u} style={{ background:'#121c3a' }}>{u}</option>)}</select></div></div>
             </div>
 
             {/* Property type */}
             <div><label style={lbl}>{tl.landType}</label>
               <select name="landType" value={form.landType} onChange={handleChange} style={inp}>
-                <optgroup label="Land" style={{ background:'#1a1a1a' }}>
-                  {PROPERTY_TYPES.slice(0, 5).map(t => <option key={t.value} value={t.value} style={{ background:'#1a1a1a' }}>{t.label}</option>)}
+                <optgroup label="Land" style={{ background:'#121c3a' }}>
+                  {PROPERTY_TYPES.slice(0, 5).map(t => <option key={t.value} value={t.value} style={{ background:'#121c3a' }}>{t.label}</option>)}
                 </optgroup>
-                <optgroup label="Buildings & others" style={{ background:'#1a1a1a' }}>
-                  {PROPERTY_TYPES.slice(5).map(t => <option key={t.value} value={t.value} style={{ background:'#1a1a1a' }}>{t.label}</option>)}
+                <optgroup label="Buildings & others" style={{ background:'#121c3a' }}>
+                  {PROPERTY_TYPES.slice(5).map(t => <option key={t.value} value={t.value} style={{ background:'#121c3a' }}>{t.label}</option>)}
                 </optgroup>
               </select>
             </div>
@@ -279,7 +279,7 @@ export default function AddListingPage() {
 
             {/* Submit */}
             <button type="submit" disabled={loading || !gpsData}
-              style={{ width:'100%', padding:'17px', background:(!gpsData||loading)?'rgba(255,255,255,0.08)':'linear-gradient(135deg,#f59e0b,#ef4444)', border:'none', borderRadius:14, color:!gpsData?'#6b7280':'white', fontFamily:'Poppins', fontWeight:700, fontSize:'1.05rem', cursor:(!gpsData||loading)?'not-allowed':'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:10, boxShadow:(!gpsData||loading)?'none':'0 10px 30px rgba(245,158,11,0.3)', transition:'all 0.3s ease' }}>
+              style={{ width:'100%', padding:'17px', background:(!gpsData||loading)?'rgba(255,255,255,0.08)':'linear-gradient(135deg,#3b82f6,#2563eb)', border:'none', borderRadius:14, color:!gpsData?'#6b7280':'white', fontFamily:'Poppins', fontWeight:700, fontSize:'1.05rem', cursor:(!gpsData||loading)?'not-allowed':'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:10, boxShadow:(!gpsData||loading)?'none':'0 10px 30px rgba(245,158,11,0.3)', transition:'all 0.3s ease' }}>
               {loading ? <><Loader size={20} style={{ animation:'spin 1s linear infinite' }}/> {tl.uploading}</> : !gpsData ? tl.captureFirst : <><CheckCircle size={20}/> {isEdit ? 'Save changes' : tl.publish}</>}
             </button>
           </div>

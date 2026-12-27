@@ -104,7 +104,7 @@ function AppMain() {
     <>
       <Navbar />
       <ScrollToTop />
-      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a0a0a' }} />}>
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0b1226' }} />}>
       <Routes>
         <Route path="/"            element={<LandingPage />} />
         <Route path="/login"       element={<LoginPage />} />
@@ -133,7 +133,7 @@ export default function App() {
           <Toaster
             position="top-right"
             toastOptions={{
-              style: { background: '#1a1a1a', color: '#fff', border: '1px solid rgba(245,158,11,0.3)', fontFamily: 'Poppins' },
+              style: { background: '#121c3a', color: '#fff', border: '1px solid rgba(245,158,11,0.3)', fontFamily: 'Poppins' },
               success: { iconTheme: { primary: '#f59e0b', secondary: '#fff' } },
               error:   { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
             }}

@@ -78,7 +78,7 @@ export default function Footer() {
         .dl-foot-grid { display: grid; grid-template-columns: minmax(240px, 1.4fr) 1fr 1fr; gap: 48px; }
 
         .dl-foot-brand { font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; margin-bottom: 12px; }
-        .dl-foot-brand span { background: linear-gradient(135deg,#f59e0b,#ef4444); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .dl-foot-brand span { background: linear-gradient(135deg,#3b82f6,#2563eb); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .dl-foot-desc { color: #9ca3af; font-size: .86rem; line-height: 1.75; max-width: 340px; margin: 0; }
 
         .dl-foot-h { margin: 6px 0 16px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: #6b7280; }
@@ -99,7 +99,7 @@ export default function Footer() {
         .dl-foot-made { display: inline-flex; align-items: center; gap: 5px; color: #6b7280; font-size: .76rem; padding-left: 14px; border-left: 1px solid rgba(255,255,255,0.12); }
         .dl-foot-built strong {
           font-weight: 800;
-          background: linear-gradient(90deg,#f59e0b,#ef4444,#f59e0b); background-size: 200% 100%;
+          background: linear-gradient(90deg,#3b82f6,#2563eb,#3b82f6); background-size: 200% 100%;
           -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
           animation: dlShimmer 4s linear infinite;
         }

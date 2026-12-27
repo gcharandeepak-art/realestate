@@ -33,13 +33,13 @@ export default function LandsForSale({ limit = Infinity }) {
   const shown = lands.slice(0, limit);
 
   return (
-    <section id="lands-for-sale" style={{ padding: 'clamp(44px,8vw,80px) var(--pad-x) 40px', background: '#0a0a0a' }}>
+    <section id="lands-for-sale" style={{ padding: 'clamp(44px,8vw,80px) var(--pad-x) 40px', background: '#0b1226' }}>
       <div style={{ maxWidth: 1300, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 32 }}>
           <div>
             <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: 'white', marginBottom: 6 }}>
               Properties{' '}
-              <span style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>for sale</span>
+              <span style={{ background: 'linear-gradient(135deg,#3b82f6,#2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>for sale</span>
             </h2>
             <p style={{ color: '#9ca3af' }}>
               {currentUser ? `Hi ${currentUser.name?.trim().split(' ')[0]}, ` : ''}{lands.length} {lands.length === 1 ? 'property is' : 'properties are'} available for sale. Open one to see photos, price and details.
